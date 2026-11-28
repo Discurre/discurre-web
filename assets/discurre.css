@@ -44,9 +44,11 @@
   --display: 'Unbounded', var(--sans);
 
   /* Escala de tamaños (ningún tamaño suelto fuera de aquí) */
-  --t-etiqueta: 12px;      /* etiquetas, pie, títulos de paso */
+  --t-etiqueta: 12px;      /* etiquetas, títulos de paso */
   --t-boton: 13.5px;
   --t-menu: 13px;
+  --t-nav: 18px;           /* enlaces del menú */
+  --t-pie: 15px;           /* texto del pie */
   --t-cuerpo: 17px;        /* texto de filas, preguntas, pasos */
   --t-cuerpo-g: 20px;      /* texto destacado, quién soy */
   --t-entradilla: clamp(18px, 1.7vw, 20.5px);
@@ -57,7 +59,7 @@
   --t-logo: 26px;
   --t-logo-pie: 22px;
   --t-logo-movil: 21px;
-  --t-menu-mini: 12.5px;
+  --t-nav-mini: 15px;      /* menú hasta 400 px */
   --t-paso: 15.5px;
   --t-nota: 15px;
   --t-pregunta: 19px;
@@ -220,7 +222,7 @@ nav { position: sticky; top: 0; z-index: 100; padding: var(--e-25) var(--e-3); }
   border-radius: var(--radio-pildora); box-shadow: var(--sombra);
   padding: var(--e-15) var(--e-4) var(--e-15) var(--e-35);
 }
-.nav-links { display: flex; align-items: center; gap: var(--e-35); font-family: var(--sans); font-size: var(--t-menu); }
+.nav-links { display: flex; align-items: center; gap: var(--e-35); font-family: var(--sans); font-size: var(--t-nav); }
 .nav-links a { text-decoration: none; color: var(--texto-suave); transition: color 0.15s ease; }
 .nav-links a:hover { color: var(--verde-oscuro); }
 .nav-links a[aria-current="page"] { color: var(--verde-oscuro); border-bottom: 1px solid var(--verde); }
@@ -362,7 +364,7 @@ footer {
   border-top: 1px solid rgba(var(--crema-rgb), 0.1);
   padding: var(--e-4);
   display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); flex-wrap: wrap;
-  font-family: var(--sans); font-size: var(--t-etiqueta); line-height: 1.8;
+  font-family: var(--sans); font-size: var(--t-pie); line-height: 1.8;
 }
 footer .logo { color: var(--crema); font-size: var(--t-logo-pie); }
 .pie-marca { display: flex; align-items: baseline; gap: var(--e-15); flex-wrap: wrap; }
@@ -429,7 +431,7 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
   .legal td::before { content: attr(data-etiqueta) ": "; font-weight: 600; color: var(--texto); }
 }
 @media (max-width: 400px) {
-  .nav-links { gap: var(--e-15); font-size: var(--t-menu-mini); }
+  .nav-links { gap: var(--e-1); font-size: var(--t-nav-mini); }
 }
 
 /* ── Portada «enseñar el trabajo» (diseño C, 25 nov 2026) ──
