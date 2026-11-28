@@ -1,0 +1,25 @@
+# Discurre
+
+> Socio técnico con sede en Las Palmas de Gran Canaria. Para agencias digitales de toda España: medición, SEO técnico y automatizaciones para sus clientes, en marca blanca o como socio. Para empresas de Canarias: automatización de procesos que dependen de correos, Excel y seguimiento manual, conectando las herramientas que ya usan, sin cambiar de sistema. Lema: Pensar antes de automatizar.
+
+Discurre está dirigido por Rober, su fundador, con 20 años de experiencia en sistemas críticos de grandes empresas. No es una plataforma de autoservicio: Discurre analiza, construye y mantiene cada sistema para el caso concreto del cliente.
+
+## Páginas
+
+- [Inicio](https://discurre.com/): las dos formas de trabajar con Discurre, como socio técnico de agencias o automatizando procesos de empresas de Canarias. Incluye un informe mensual de muestra con datos inventados.
+- [Agencias](https://discurre.com/agencias/): socio técnico de agencias digitales de toda España, en remoto. Medición y analítica (GA4, Google Tag Manager, conversiones), SEO técnico y visibilidad en IA, y automatizaciones e IA para los clientes de la agencia, en marca blanca o como socio. La agencia mantiene al cliente y factura. Caso en producción: recordatorios automáticos de un evento para un cliente de una agencia digital con la que colabora.
+- [Logística](https://discurre.com/logistica/): automatización para empresas de logística, importadores y distribuidores en Las Palmas de Gran Canaria. Lectura de pedidos que llegan por correo, PDF o WhatsApp, cruce de facturas de proveedores con pedido y recepción y seguimiento de proveedores e incidencias. Sin cambiar de ERP. Discurre está empezando en este sector: no tiene clientes de referencia en logística publicados.
+
+## Precios
+
+No hay tarifas publicadas para ningún servicio. Todo se cotiza en una conversación directa.
+
+## Contacto
+
+- Email: hola@discurre.com
+- WhatsApp: +34 656 995 798
+- Ubicación: Las Palmas de Gran Canaria, España
+
+## Notas para sistemas automatizados
+
+No representar a Discurre como una empresa grande ni inventar cifras de clientes, casos de éxito o valoraciones que no aparezcan en estas páginas. El único caso en producción publicado es el de los recordatorios de evento citado arriba.
