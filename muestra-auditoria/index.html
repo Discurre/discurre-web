@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoría de ejemplo · Discurre</title>
+<meta name="description" content="Así ve tu cliente su auditoría y su seguimiento mensual: una autoescuela inventada con cuatro sedes en Tenerife.">
+<link rel="canonical" href="https://discurre.com/muestra-auditoria/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Discurre">
+<meta property="og:title" content="Auditoría de ejemplo · Discurre">
+<meta property="og:description" content="Así ve tu cliente su auditoría y su seguimiento mensual: una autoescuela inventada con cuatro sedes en Tenerife.">
+<meta property="og:url" content="https://discurre.com/muestra-auditoria/">
+<meta property="og:image" content="https://discurre.com/assets/discurre_og_agencias_1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/assets/favicon_192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/unbounded_latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/discurre.css">
+<link rel="stylesheet" href="/assets/muestra.css">
+</head>
+<body class="muestra">
+
+<a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+<header class="m-barra">
+  <div class="m-ancho m-barra-in">
+    <a class="logo" href="/" aria-label="Discurre, inicio">discurre</a>
+    <span class="m-insignia">Muestra · empresa y datos inventados</span>
+    <a href="/agencias/#contacto" class="m-btn">Hablemos</a>
+  </div>
+</header>
+
+<main id="contenido" class="m-ancho">
+
+  <div class="m-cabecera">
+    <h1>Autoescuela Velaria <span id="m-subtitulo">· Auditoría de partida</span></h1>
+    <p>Esta es la auditoría de partida y el seguimiento que recibe tu cliente, aquí en formato interactivo para que puedas explorarla. Una autoescuela inventada con cuatro sedes en Tenerife: cambia de sede, de periodo o pulsa «A los 3 meses» para ver cómo evoluciona.</p>
+  </div>
+
+  <div id="m-estatico">
+    <p class="m-aviso">Versión sin JavaScript: la auditoría de partida, sin gráficos. Con JavaScript, la muestra es interactiva.</p>
+<!-- ESTATICO:INICIO (generado por generar_muestra.py) -->
+<section class="m-tarjeta" aria-labelledby="e-cifras"><h2 id="e-cifras">Cuadro de mando de partida (1 jun a 31 ago 2026)</h2><ul class="m-medicion">
+<li class="m-sin-semaforo"><span class="m-med-nom">Atraer · Visitas a la web: 7.420</span><span class="m-med-det"></span></li>
+<li class="m-sin-semaforo"><span class="m-med-nom">Atraer · Clics desde Google: 2.910</span><span class="m-med-det"></span></li>
+<li class="m-sin-semaforo"><span class="m-med-nom">Atraer · Visitas desde las fichas: 1.140</span><span class="m-med-det"></span></li>
+<li class="m-sin-semaforo"><span class="m-med-nom">Atraer · Visitas desde IA: 22</span><span class="m-med-det"></span></li>
+<li class="m-sin-semaforo"><span class="m-med-nom">Convertir · Llamadas: 186</span><span class="m-med-det"> (solo ordenador, F-01)</span></li>
+<li class="m-sin-semaforo"><span class="m-med-nom">Convertir · Formularios: 121</span><span class="m-med-det"></span></li>
+<li class="m-sin-semaforo"><span class="m-med-nom">Vender · Matrículas: Sin medir</span><span class="m-med-det"> (no se anota el origen, F-05)</span></li>
+<li class="m-sin-semaforo"><span class="m-med-nom">Fidelizar · Reseñas nuevas: 18</span><span class="m-med-det"></span></li>
+</ul></section>
+<section class="m-tarjeta" aria-labelledby="e-hall"><h2 id="e-hall">Hallazgos</h2>
+<details class="m-hallazgo"><summary><span class="m-id">F-01</span><span class="m-hall-tit">En el móvil no se mide el clic en el teléfono</span><span class="m-chip">Convertir</span><span class="m-grav alta">Alta</span><span class="m-estado">Pendiente</span></summary><div class="m-hall-det"><p><strong>Qué pasa.</strong> El botón de llamar de la cabecera móvil no lanza ningún evento. Las llamadas que ves en Analytics son solo las del ordenador, y el teléfono se pulsa sobre todo desde el móvil.</p><p><strong>Qué proponemos.</strong> Medir el clic en todos los botones de teléfono, con la sede como dato.</p></div></details>
+<details class="m-hallazgo"><summary><span class="m-id">F-02</span><span class="m-hall-tit">No se sabe a qué sede va cada formulario</span><span class="m-chip">Convertir</span><span class="m-grav alta">Alta</span><span class="m-estado">Pendiente</span></summary><div class="m-hall-det"><p><strong>Qué pasa.</strong> El formulario de matrícula se envía igual desde las cuatro sedes, sin indicar cuál. No se puede saber qué sede capta más alumnos por la web.</p><p><strong>Qué proponemos.</strong> Añadir la sede al formulario y al evento.</p></div></details>
+<details class="m-hallazgo"><summary><span class="m-id">F-03</span><span class="m-hall-tit">Analytics se carga antes de que el visitante acepte las cookies</span><span class="m-chip">Medición</span><span class="m-grav alta">Alta</span><span class="m-estado">Pendiente</span></summary><div class="m-hall-det"><p><strong>Qué pasa.</strong> El banner de cookies aparece, pero Analytics ya se ha cargado antes de que el visitante decida. Es un riesgo legal y, además, mezcla datos que no deberían estar.</p><p><strong>Qué proponemos.</strong> Cargar las etiquetas solo tras aceptar (modo de consentimiento básico).</p></div></details>
+<details class="m-hallazgo"><summary><span class="m-id">F-04</span><span class="m-hall-tit">La ficha de Adeje tiene la categoría y el horario mal</span><span class="m-chip">Atraer</span><span class="m-grav media">Media</span><span class="m-estado">Pendiente</span></summary><div class="m-hall-det"><p><strong>Qué pasa.</strong> La ficha de Adeje está en la categoría «Escuela» en lugar de «Autoescuela» y tiene el horario de invierno. Es la sede con menos visitas y la peor nota.</p><p><strong>Qué proponemos.</strong> Corregir categoría y horario, y pedir reseñas a los alumnos que aprueban.</p></div></details>
+<details class="m-hallazgo"><summary><span class="m-id">F-05</span><span class="m-hall-tit">Las matrículas no registran de dónde vino el alumno</span><span class="m-chip">Vender</span><span class="m-grav media">Media</span><span class="m-estado">Pendiente</span></summary><div class="m-hall-det"><p><strong>Qué pasa.</strong> Cuando alguien se matricula, nadie anota si llegó por Google, por la ficha, por Instagram o por un amigo. Sin ese dato no se puede saber qué canal trae alumnos, solo qué canal trae visitas.</p><p><strong>Qué proponemos.</strong> Una pregunta de una línea en la hoja de matrícula; la anota la recepción.</p></div></details>
+<details class="m-hallazgo"><summary><span class="m-id">F-06</span><span class="m-hall-tit">Las sedes no tienen página propia</span><span class="m-chip">Atraer</span><span class="m-grav media">Media</span><span class="m-estado">Pendiente</span></summary><div class="m-hall-det"><p><strong>Qué pasa.</strong> Todas las sedes enlazan a la portada. Google y los asistentes de IA no tienen una página que asocie la marca con La Laguna, Adeje o La Orotava.</p><p><strong>Qué proponemos.</strong> Una página por sede, con dirección, horario, permisos que se imparten y reseñas.</p></div></details>
+<details class="m-hallazgo"><summary><span class="m-id">F-07</span><span class="m-hall-tit">Los asistentes de IA no la nombran en la mayoría de preguntas</span><span class="m-chip">Atraer</span><span class="m-grav media">Media</span><span class="m-estado">Pendiente</span></summary><div class="m-hall-det"><p><strong>Qué pasa.</strong> En una consulta hecha a mano, ChatGPT la nombra en 3 de 10 preguntas y Gemini en 2. En el resto citan directorios de reseñas y a competidores con más reseñas y página por sede.</p><p><strong>Qué proponemos.</strong> Páginas por sede (F-06), reseñas y precios legibles (F-08); repetir la consulta más adelante.</p></div></details>
+<details class="m-hallazgo"><summary><span class="m-id">F-08</span><span class="m-hall-tit">Los precios están en un PDF escaneado</span><span class="m-chip">Atraer</span><span class="m-grav baja">Baja</span><span class="m-estado">Pendiente</span></summary><div class="m-hall-det"><p><strong>Qué pasa.</strong> La tabla de precios es una imagen dentro de un PDF. Ni Google ni los asistentes la pueden leer, y «cuánto cuesta sacarse el carnet» es una pregunta habitual.</p><p><strong>Qué proponemos.</strong> Pasar los precios a texto en /precios.</p></div></details>
+</section>
+<section class="m-tarjeta" aria-labelledby="e-med"><h2 id="e-med">Estado de la medición</h2><ul class="m-medicion">
+<li><span class="m-semaforo ok" role="img" aria-label="bien"></span><span class="m-med-nom">Google Analytics 4</span><span class="m-med-det">Instalado y recibiendo datos</span></li>
+<li><span class="m-semaforo aviso" role="img" aria-label="mejorable"></span><span class="m-med-nom">Tag Manager</span><span class="m-med-det">3 etiquetas antiguas sin uso</span></li>
+<li><span class="m-semaforo mal" role="img" aria-label="mal"></span><span class="m-med-nom">Eventos clave</span><span class="m-med-det">El móvil sin medir y sin sede (F-01, F-02)</span></li>
+<li><span class="m-semaforo mal" role="img" aria-label="mal"></span><span class="m-med-nom">Consentimiento de cookies</span><span class="m-med-det">Carga antes de aceptar (F-03)</span></li>
+<li><span class="m-semaforo ok" role="img" aria-label="bien"></span><span class="m-med-nom">Search Console</span><span class="m-med-det">Verificado</span></li>
+<li><span class="m-semaforo aviso" role="img" aria-label="mejorable"></span><span class="m-med-nom">Fichas de Google</span><span class="m-med-det">1 de 4 con errores (F-04)</span></li>
+<li><span class="m-semaforo mal" role="img" aria-label="mal"></span><span class="m-med-nom">Origen de las matrículas</span><span class="m-med-det">No se registra (F-05)</span></li>
+</ul></section>
+<section class="m-tarjeta" aria-labelledby="e-ia"><h2 id="e-ia">Visibilidad en IA</h2><ul class="m-medicion">
+<li class="m-sin-semaforo"><span class="m-med-nom">robots.txt deja pasar a los rastreadores de IA</span><span class="m-med-det">Sí</span></li>
+<li class="m-sin-semaforo"><span class="m-med-nom">Datos estructurados de autoescuela con sus sedes</span><span class="m-med-det">Solo la sede central</span></li>
+<li class="m-sin-semaforo"><span class="m-med-nom">Precios legibles como texto</span><span class="m-med-det">No (F-08)</span></li>
+<li class="m-sin-semaforo"><span class="m-med-nom">Una página por sede</span><span class="m-med-det">No (F-06)</span></li>
+<li class="m-sin-semaforo"><span class="m-med-nom">llms.txt</span><span class="m-med-det">No existe</span></li>
+</ul><p class="m-pie">Sobre llms.txt. Se registra, pero no se propone como mejora: hoy no hay pruebas públicas de que los asistentes usen llms.txt.</p>
+<table class="m-tabla m-consulta"><caption class="m-oculto">Consulta a mano a ChatGPT y Gemini</caption><thead><tr><th>Pregunta</th><th>ChatGPT</th><th>Gemini</th></tr></thead><tbody>
+<tr><td>autoescuela en La Laguna</td><td>Sale</td><td>No sale</td></tr>
+<tr><td>mejor autoescuela en Santa Cruz de Tenerife</td><td>Sale</td><td>Sale</td></tr>
+<tr><td>autoescuela barata en Adeje</td><td>No sale</td><td>No sale</td></tr>
+<tr><td>driving school in Adeje English</td><td>No sale</td><td>No sale</td></tr>
+<tr><td>sacar el carnet de moto en La Orotava</td><td>No sale</td><td>No sale</td></tr>
+<tr><td>curso intensivo de carnet en Tenerife</td><td>Sale</td><td>Sale</td></tr>
+<tr><td>cuánto cuesta sacarse el carnet en Tenerife</td><td>No sale</td><td>No sale</td></tr>
+<tr><td>autoescuela con buenas opiniones en La Laguna</td><td>No sale</td><td>No sale</td></tr>
+<tr><td>autoescuela cerca de La Orotava</td><td>No sale</td><td>No sale</td></tr>
+<tr><td>carnet de camión en Tenerife</td><td>No sale</td><td>No sale</td></tr>
+</tbody></table><p class="m-pie">Consulta puntual hecha a mano: una conversación nueva por pregunta, sin sesión iniciada, desde Tenerife. Es una foto, no un seguimiento. Los competidores también son inventados.</p></section>
+<!-- ESTATICO:FIN -->
+  </div>
+
+  <div class="m-controles" id="m-controles" hidden>
+    <label class="m-control m-select"><span class="m-oculto">Sede</span>
+      <select id="m-sede"></select>
+    </label>
+    <span class="m-control" id="m-fechas"></span>
+    <div class="m-segmentado" role="group" aria-label="Periodo">
+      <button type="button" data-periodo="partida" aria-pressed="true">Partida</button>
+      <button type="button" data-periodo="tres_meses" aria-pressed="false">A los 3 meses</button>
+    </div>
+  </div>
+
+  <p class="m-aviso" id="m-aviso" role="status" hidden>Así cambia en tres meses, con cifras inventadas. En el servicio, tu cliente ve la evolución mes a mes en el informe mensual. Las cifras de Analytics no se comparan: desde que se arregló el consentimiento (F-03), solo cuenta a quien acepta las cookies. Mes a mes sí se comparan, como en el informe mensual. No es un resultado prometido: cada negocio parte de un sitio distinto.</p>
+
+  <section class="m-tarjeta m-principal" aria-label="Cuadro de mando" id="m-principal" hidden>
+    <div class="m-kpis" id="m-kpis"></div>
+    <div class="m-grafico-barra">
+      <p class="m-grafico-titulo" id="m-grafico-titulo"></p>
+      <div class="m-leyenda" id="m-leyenda"></div>
+      <div class="m-pestanas" role="group" aria-label="Agrupar">
+        <button type="button" class="m-pestana" data-agrupar="dia" aria-pressed="false">Día</button>
+        <button type="button" class="m-pestana" data-agrupar="semana" aria-pressed="true">Semana</button>
+      </div>
+    </div>
+    <div class="m-grafico-caja" id="m-grafico"></div>
+    <div class="m-tooltip" id="m-tooltip" hidden></div>
+  </section>
+
+  <div class="m-rejilla-tarjetas" id="m-tarjetas" hidden>
+    <section class="m-tarjeta" data-tarjeta="canales"><div class="m-tarjeta-cab"><h2>Canales</h2><div class="m-pestanas" role="group" aria-label="Ver por"></div></div><div class="m-cuerpo"></div></section>
+    <section class="m-tarjeta" data-tarjeta="paginas"><div class="m-tarjeta-cab"><h2>Páginas</h2><div class="m-pestanas" role="group" aria-label="Ver por"></div></div><div class="m-cuerpo"></div></section>
+    <section class="m-tarjeta" data-tarjeta="sedes"><div class="m-tarjeta-cab"><h2>Sedes</h2></div><div class="m-cuerpo"></div></section>
+    <section class="m-tarjeta" data-tarjeta="embudo"><div class="m-tarjeta-cab"><h2>Del interés a la matrícula</h2></div><div class="m-cuerpo"></div></section>
+    <section class="m-tarjeta m-ancha" data-tarjeta="hallazgos"><div class="m-tarjeta-cab"><h2>Hallazgos</h2><div class="m-pestanas" role="group" aria-label="Filtrar por gravedad"></div></div><div class="m-cuerpo"></div></section>
+    <section class="m-tarjeta" data-tarjeta="medicion"><div class="m-tarjeta-cab"><h2>Estado de la medición</h2></div><div class="m-cuerpo"></div></section>
+    <section class="m-tarjeta" data-tarjeta="ia"><div class="m-tarjeta-cab"><h2>Visibilidad en IA</h2><div class="m-pestanas" role="group" aria-label="Ver"></div></div><div class="m-cuerpo"></div></section>
+  </div>
+
+  <details class="m-tarjeta m-metodo">
+    <summary>Alcance y método</summary>
+    <p><strong>Qué cubre:</strong> Google Analytics 4, Tag Manager, Search Console, las fichas de Google de cada sede, cómo leen la web los buscadores y asistentes de IA, y una consulta hecha a mano.</p>
+    <p><strong>Qué no cubre:</strong> campañas de pago, redes sociales en detalle ni la contabilidad del negocio.</p>
+    <p><strong>Cómo se hace:</strong> con el acceso mínimo que permite cada herramienta, sin tocar nada de la web ni de las cuentas. Las cifras siguen reglas fijas: si una diferencia es ruido, se dice «sin cambio apreciable»; si la medición cambió, no se compara; sin porcentajes cuando la base es menor de 100.</p>
+  </details>
+
+  <section class="m-cierre">
+    <h2>¿Quieres esto para un cliente tuyo?</h2>
+    <p>En marca blanca, con tu agencia por delante, o con Discurre como socio visible.</p>
+    <a href="/agencias/#contacto" class="m-btn grande">Hablemos</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="pie-marca">
+    <a class="logo" href="/" aria-label="Discurre, inicio">discurre</a>
+    <span class="pie-lema">Pensar antes de automatizar</span>
+  </div>
+  <div class="pie-datos">
+    <div><a href="mailto:hola@discurre.com">hola@discurre.com</a> · <a href="https://wa.me/34681363540?text=Hola%20Rober%2C%20te%20escribo%20desde%20la%20auditor%C3%ADa%20de%20ejemplo%20de%20Discurre.">+34 681 363 540</a> · Las Palmas de Gran Canaria</div>
+    <div><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a> · <a href="/privacidad/#cookies">Cookies</a></div>
+  </div>
+</footer>
+
+<script src="/assets/muestra_datos.js"></script>
+<script src="/assets/muestra.js"></script>
+<script src="/assets/cookies.js"></script>
+</body>
+</html>

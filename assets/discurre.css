@@ -294,6 +294,9 @@ nav { position: sticky; top: 0; z-index: 100; padding: var(--e-25) var(--e-3); }
   border-bottom: 1px solid var(--verde); padding-bottom: var(--e-0);
 }
 .camino-enlace:hover { color: var(--verde); }
+.presenta-muestra { margin-top: var(--e-5); max-width: 640px; }
+.presenta-muestra + .enlace-muestra { margin-top: var(--e-2); }
+.enlace-muestra { margin-top: var(--e-4); }
 
 /* Antes y después (portada) */
 .ad { display: grid; grid-template-columns: 1fr 28px 1fr; gap: var(--e-25); align-items: baseline; padding: var(--e-25) 0; }
@@ -551,8 +554,8 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 .js .portada .informe-vivo.reveal { opacity: 1; transform: none; transition: none; }
 
 /* Hoja */
-.portada .iv-hoja { position: relative; font-family: var(--sans); color: var(--texto); }
-.portada .iv-hoja::before { content: ''; position: absolute; inset: 0; background: var(--blanco); }
+.portada .iv-hoja { position: relative; isolation: isolate; font-family: var(--sans); color: var(--texto); }
+.portada .iv-hoja::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--blanco); }
 .portada .iv-hoja > * { position: relative; }
 /* Borde: cuatro líneas que crecen desde la esquina superior izquierda */
 .portada .iv-hoja > .iv-borde { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -588,7 +591,7 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 /* Fila «Atraer» */
 .portada .iv-fila { display: grid; grid-template-columns: var(--iv-col-nombre) minmax(0, 1fr); border-top: 1px solid var(--iv-borde); }
 .portada .iv-fila-nombre { padding: var(--e-15); background: var(--verde-oscuro); font-family: var(--display); font-size: var(--t-nota); color: var(--crema); }
-.portada .iv-cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.portada .iv-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .portada .iv-cifra { display: flex; flex-direction: column; min-width: 0; padding: var(--e-15); border-left: 1px solid var(--iv-borde); }
 .portada .iv-cifra dt { font-size: var(--t-menu); font-weight: 700; line-height: 1.25; }
 .portada .iv-cifra dd { margin: 0; }
@@ -614,6 +617,14 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 .portada .iv-tramo { fill: none; stroke: var(--verde); stroke-width: 1.5; }
 .portada .iv-tramo-clave { fill: var(--verde-oscuro); stroke: var(--verde-oscuro); }
 .portada .iv-ia-nota { font-size: var(--t-etiqueta); color: var(--texto-suave); }
+
+/* Enlace a la auditoría de ejemplo: toda la hoja es clicable (el ::after la cubre), pero el
+   nombre accesible es solo el texto del enlace. El selector queda fuera de la hoja y del enlace. */
+.portada .iv-hoja > .iv-ver { position: static; padding: var(--e-15) var(--e-3); border-top: 1px solid var(--iv-borde); font-size: var(--t-menu); }
+.portada .iv-ver a { font-weight: 700; color: var(--verde-oscuro); text-decoration: none; }
+.portada .iv-ver a::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.portada .iv-ver a:hover, .portada .iv-hoja:hover .iv-ver a { text-decoration: underline; text-underline-offset: 3px; }
+.portada .iv-ver a:focus-visible { outline: 2px solid var(--verde-oscuro); outline-offset: 3px; }
 
 /* Selector: radios con CSS, sin JavaScript. Sin :has() se queda en marca blanca. */
 .portada .iv-modo { margin-top: var(--e-2); border: 0; min-width: 0; }
@@ -663,6 +674,7 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
   .portada .iv-ia-titulo { --d: 2000ms; }
   .portada .iv-ia-cifra { --d: 2100ms; }
   .portada .iv-ia-nota { --d: 2700ms; }
+  .portada .iv-ver { --d: 3200ms; }
 }
 @keyframes iv-traza { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 @keyframes iv-crece-x { from { transform: scaleX(0); } to { transform: none; } }
@@ -698,7 +710,9 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
   .portada .iv-fila-nombre { padding: var(--e-1) var(--e-2); }
   .portada .iv-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portada .iv-cifra { padding: var(--e-15) var(--e-2); border-left: 0; border-top: 1px solid var(--iv-borde); }
-  .portada .iv-cifra:nth-child(even) { border-left: 1px solid var(--iv-borde); }
+  .portada .iv-cifra:first-child { grid-column: 1 / -1; }
+  .portada .iv-cifra:nth-child(3) { border-left: 1px solid var(--iv-borde); }
+  .portada .iv-hoja > .iv-ver { padding: var(--e-15) var(--e-2); font-size: var(--iv-texto-movil); }
   /* Ocultas sin display: none, para que al girar el móvil no se repita su animación */
   .portada .iv-linea { height: 0; margin: 0; overflow: hidden; visibility: hidden; }
   .portada .iv-ia { grid-template-columns: minmax(0, 1fr); padding: var(--e-2); }
