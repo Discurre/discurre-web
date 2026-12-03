@@ -572,8 +572,9 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 .portada .iv-mes { margin-top: var(--e-1); font-family: var(--display); font-weight: 300; font-size: var(--iv-mes); line-height: 1.05; letter-spacing: -0.02em; color: var(--verde-oscuro); }
 .portada .iv-mes span { color: var(--sol); }
 
-/* Marca: el hueco del logo deja paso a la de la agencia */
-.portada .iv-marca { position: relative; min-width: 128px; text-align: right; }
+/* Marca: el hueco del logo deja paso a la de la agencia. Sin encoger, para que en móvil
+   «Tu agencia» no se parta en dos líneas: lo que se ajusta es la columna del mes. */
+.portada .iv-marca { position: relative; flex-shrink: 0; min-width: 128px; text-align: right; }
 .portada .iv-hueco {
   position: absolute; top: 0; right: 0; width: 128px; height: var(--tactil);
   display: flex; align-items: center; justify-content: center;
@@ -581,12 +582,6 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
   opacity: 0;
 }
 .portada .iv-agencia { font-size: var(--t-cuerpo); font-weight: 700; letter-spacing: -0.01em; line-height: var(--tactil); color: var(--texto); }
-.portada .iv-socio {
-  font-size: var(--t-etiqueta); line-height: 1.4; color: var(--texto-suave);
-  visibility: hidden; opacity: 0;
-  transition: opacity 0.6s var(--iv-curva), visibility 0s linear 0.6s;
-}
-.portada .informe-vivo:has(#iv-socio:checked) .iv-socio { visibility: visible; opacity: 1; transition: opacity 0.6s var(--iv-curva); }
 
 /* Fila «Atraer» */
 .portada .iv-fila { display: grid; grid-template-columns: var(--iv-col-nombre) minmax(0, 1fr); border-top: 1px solid var(--iv-borde); }
@@ -618,28 +613,8 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 .portada .iv-tramo-clave { fill: var(--verde-oscuro); stroke: var(--verde-oscuro); }
 .portada .iv-ia-nota { font-size: var(--t-etiqueta); color: var(--texto-suave); }
 
-/* Enlace a la auditoría de ejemplo: toda la hoja es clicable (el ::after la cubre), pero el
-   nombre accesible es solo el texto del enlace. El selector queda fuera de la hoja y del enlace. */
-.portada .iv-hoja > .iv-ver { position: static; padding: var(--e-15) var(--e-3); border-top: 1px solid var(--iv-borde); font-size: var(--t-menu); }
-.portada .iv-ver a { font-weight: 700; color: var(--verde-oscuro); text-decoration: none; }
-.portada .iv-ver a::after { content: ''; position: absolute; inset: 0; z-index: 2; }
-.portada .iv-ver a:hover, .portada .iv-hoja:hover .iv-ver a { text-decoration: underline; text-underline-offset: 3px; }
-.portada .iv-ver a:focus-visible { outline: 2px solid var(--verde-oscuro); outline-offset: 3px; }
-
-/* Selector: radios con CSS, sin JavaScript. Sin :has() se queda en marca blanca. */
-.portada .iv-modo { margin-top: var(--e-2); border: 0; min-width: 0; }
-.portada .iv-modo legend { margin-bottom: var(--e-1); font-family: var(--sans); font-size: var(--t-menu); color: var(--texto-suave); }
-.portada .iv-opciones { display: inline-flex; }
-.portada .iv-opciones input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.portada .iv-opciones label {
-  display: flex; align-items: center; justify-content: center; min-height: var(--tactil); padding: 0 var(--e-25);
-  border: 1px solid var(--verde-oscuro); font-family: var(--sans); font-size: var(--t-boton); font-weight: 600; color: var(--verde-oscuro);
-  cursor: pointer; transition: background 0.3s var(--iv-curva), color 0.3s var(--iv-curva);
-}
-.portada .iv-opciones label:first-of-type { border-radius: var(--p-radio-boton) 0 0 var(--p-radio-boton); }
-.portada .iv-opciones label:last-of-type { border-left: 0; border-radius: 0 var(--p-radio-boton) var(--p-radio-boton) 0; }
-.portada .iv-opciones input:checked + label { background: var(--verde-oscuro); color: var(--crema); }
-.portada .iv-opciones input:focus-visible + label { position: relative; z-index: 1; outline: 2px solid var(--verde-oscuro); outline-offset: 3px; }
+/* Botón de la auditoría de ejemplo, debajo de la hoja (donde estaba el selector de marca) */
+.portada .iv-boton { margin-top: var(--e-2); }
 
 .portada .informe-vivo figcaption { margin-top: var(--e-15); font-family: var(--sans); font-size: var(--p-pie-foto); color: var(--texto-suave); }
 
@@ -674,7 +649,6 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
   .portada .iv-ia-titulo { --d: 2000ms; }
   .portada .iv-ia-cifra { --d: 2100ms; }
   .portada .iv-ia-nota { --d: 2700ms; }
-  .portada .iv-ver { --d: 3200ms; }
 }
 @keyframes iv-traza { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 @keyframes iv-crece-x { from { transform: scaleX(0); } to { transform: none; } }
@@ -703,7 +677,7 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
   .portada { --iv-valor: var(--iv-valor-movil); }
   .portada .iv-cabecera { padding: var(--e-2) var(--e-2) var(--e-15); }
   .portada .iv-tipo, .portada .iv-cifra dt, .portada .iv-delta, .portada .iv-ia-titulo,
-  .portada .iv-ia-cifra, .portada .iv-ia-nota, .portada .iv-socio, .portada .iv-modo legend { font-size: var(--iv-texto-movil); }
+  .portada .iv-ia-cifra, .portada .iv-ia-nota { font-size: var(--iv-texto-movil); }
   .portada .iv-marca { min-width: 0; }
   .portada .iv-hueco { width: 100%; min-width: 96px; }
   .portada .iv-fila { grid-template-columns: minmax(0, 1fr); }
@@ -712,11 +686,8 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
   .portada .iv-cifra { padding: var(--e-15) var(--e-2); border-left: 0; border-top: 1px solid var(--iv-borde); }
   .portada .iv-cifra:first-child { grid-column: 1 / -1; }
   .portada .iv-cifra:nth-child(3) { border-left: 1px solid var(--iv-borde); }
-  .portada .iv-hoja > .iv-ver { padding: var(--e-15) var(--e-2); font-size: var(--iv-texto-movil); }
   /* Ocultas sin display: none, para que al girar el móvil no se repita su animación */
   .portada .iv-linea { height: 0; margin: 0; overflow: hidden; visibility: hidden; }
   .portada .iv-ia { grid-template-columns: minmax(0, 1fr); padding: var(--e-2); }
   .portada .iv-ia-tramos { align-items: flex-start; }
-  .portada .iv-opciones { display: flex; }
-  .portada .iv-opciones label { flex: 1 1 0; padding: 0 var(--e-15); }
 }
