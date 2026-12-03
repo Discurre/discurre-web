@@ -586,7 +586,9 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
   --m-tarjeta: var(--blanco);
   --m-borde: rgba(var(--texto-rgb), 0.09);
   --m-rejilla: rgba(var(--texto-rgb), 0.07);
-  --m-suave: rgba(var(--texto-rgb), 0.55);
+  --m-suave: rgba(var(--texto-rgb), 0.55);   
+  --m-texto-suave: rgba(var(--texto-rgb), 0.68);   
+  --m-sol-texto: color-mix(in srgb, var(--sol) 65%, var(--texto));   
   --m-barra: color-mix(in srgb, var(--verde-tenue) 85%, var(--verde) 15%);
   --m-area: color-mix(in srgb, var(--verde) 14%, transparent);
   --m-sec: var(--sol);
@@ -607,18 +609,18 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 .m-barra-in { display: flex; align-items: center; gap: var(--e-2); height: 60px; }
 .m-barra .logo { font-size: var(--t-logo-movil); }
 .m-insignia { font-size: var(--m-t-mini); font-weight: 600; color: var(--verde); background: var(--verde-tenue); padding: 3px var(--e-15); border-radius: var(--radio-pildora); white-space: nowrap; }
-.m-insignia.suave { font-weight: 500; color: var(--m-suave); background: var(--m-fondo); margin-left: var(--e-1); vertical-align: middle; }
+.m-insignia.suave { font-weight: 500; color: var(--m-texto-suave); background: var(--m-fondo); margin-left: var(--e-1); vertical-align: middle; }
 .m-btn { margin-left: auto; display: inline-flex; align-items: center; min-height: 38px; padding: 0 var(--e-25); border-radius: var(--radio); background: var(--verde-oscuro); color: var(--crema); font-weight: 700; font-size: var(--m-t-ui); text-decoration: none; transition: background 0.15s ease; }
 .m-btn:hover { background: var(--verde); }
 .m-btn.grande { margin: var(--e-3) 0 0; min-height: var(--tactil); padding: 0 var(--e-4); background: var(--crema); color: var(--verde-oscuro); }
 .m-btn.grande:hover { background: var(--blanco); }
 .m-cabecera { padding: var(--e-45) 0 var(--e-25); }
 .m-cabecera h1 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.02em; line-height: 1.15; }
-.m-cabecera h1 span { color: var(--m-suave); font-weight: 300; }
+.m-cabecera h1 span { color: var(--m-texto-suave); font-weight: 300; }
 .m-cabecera p { margin-top: var(--e-1); max-width: 680px; color: var(--texto-suave); font-size: 15px; }
 .m-controles { display: flex; flex-wrap: wrap; gap: var(--e-1); margin-bottom: var(--e-2); }
 .m-control { display: inline-flex; align-items: center; gap: var(--e-1); height: 36px; padding: 0 var(--e-15); background: var(--m-tarjeta); border: 1px solid var(--m-borde); border-radius: var(--radio); font-weight: 500; }
-.m-select span { color: var(--m-suave); }
+.m-select span { color: var(--m-texto-suave); }
 .m-segmentado { display: inline-flex; padding: 3px; background: var(--m-tarjeta); border: 1px solid var(--m-borde); border-radius: var(--radio); }
 .m-tarjeta { background: var(--m-tarjeta); border: 1px solid var(--m-borde); border-radius: var(--m-radio); box-shadow: var(--sombra); padding: var(--e-25); margin-bottom: var(--e-2); }
 .m-rejilla-tarjetas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); }
@@ -627,36 +629,36 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 .m-tarjeta-cab { display: flex; align-items: center; justify-content: space-between; gap: var(--e-15); flex-wrap: wrap; margin-bottom: var(--e-2); }
 .m-tarjeta h2 { font-size: 15px; font-weight: 700; color: var(--texto); }
 .m-pestanas { display: inline-flex; padding: 3px; gap: 2px; background: var(--m-fondo); border-radius: 9px; }
-.m-pestana { padding: 4px 10px; border-radius: 7px; font-size: var(--m-t-mini); font-weight: 600; color: var(--m-suave); }
-.m-pie { margin-top: var(--e-15); font-size: var(--m-t-mini); color: var(--m-suave); }
+.m-pestana { padding: 4px 10px; border-radius: 7px; font-size: var(--m-t-mini); font-weight: 600; color: var(--m-texto-suave); }
+.m-pie { margin-top: var(--e-15); font-size: var(--m-t-mini); color: var(--m-texto-suave); }
 .m-principal { padding: 0 0 var(--e-2); overflow: hidden; }
 .m-kpis { display: grid; grid-template-columns: repeat(8, minmax(118px, 1fr)); border-bottom: 1px solid var(--m-borde); overflow-x: auto; }
 .m-kpi { display: flex; flex-direction: column; gap: 2px; padding: var(--e-2) var(--e-2) var(--e-15); border-right: 1px solid var(--m-borde); border-bottom: 2px solid transparent; }
 .m-kpi:last-child { border-right: 0; }
-.m-etapa { font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--sol); margin-bottom: var(--e-1); }
+.m-etapa { font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--m-sol-texto); margin-bottom: var(--e-1); }
 .m-etapa.vacia { visibility: hidden; }
 .m-kpi-nombre { font-size: var(--m-t-mini); color: var(--texto-suave); font-weight: 500; min-height: 3em; line-height: 1.5; }
 .m-kpi-valor { font-size: var(--m-t-dato); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
-.m-kpi.sin-medir .m-kpi-valor { font-size: 18px; color: var(--m-suave); font-weight: 500; padding: 7px 0 5px; }
-.m-kpi-nota { font-size: 11px; color: var(--m-suave); }
-.m-leyenda { display: flex; gap: var(--e-25); justify-content: flex-end; padding: var(--e-15) var(--e-25) 0; font-size: var(--m-t-mini); color: var(--m-suave); }
+.m-kpi.sin-medir .m-kpi-valor { font-size: 18px; color: var(--m-texto-suave); font-weight: 500; padding: 7px 0 5px; }
+.m-kpi-nota { font-size: 11px; color: var(--m-texto-suave); }
+.m-leyenda { display: flex; gap: var(--e-25); justify-content: flex-end; padding: var(--e-15) var(--e-25) 0; font-size: var(--m-t-mini); color: var(--m-texto-suave); }
 .m-ley::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }
 .m-ley.linea::before { background: var(--verde); }
 .m-ley.barra::before { background: var(--m-sec); }
 .m-grafico { display: block; width: 100%; height: auto; }
 .m-rejilla { stroke: var(--m-rejilla); stroke-width: 1; }
-.m-eje { fill: var(--m-suave); font-size: 11px; font-family: var(--sans); }
+.m-eje { fill: var(--m-texto-suave); font-size: 11px; font-family: var(--sans); }
 .m-linea { fill: none; stroke: var(--verde); stroke-width: 2; stroke-linejoin: round; }
 .m-area { fill: var(--m-area); }
 .m-barra-sec { fill: var(--m-sec); opacity: 0.45; }
-.m-lista-cab { display: flex; justify-content: space-between; font-size: 11px; color: var(--m-suave); margin-bottom: var(--e-0); }
+.m-lista-cab { display: flex; justify-content: space-between; font-size: 11px; color: var(--m-texto-suave); margin-bottom: var(--e-0); }
 .m-lista { list-style: none; display: grid; gap: 5px; }
 .m-lista li, .m-tabla td:first-child { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 30px; padding: 0 var(--e-1); }
 .m-lista-barra { position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--m-barra); border-radius: 6px; }
 .m-lista-et, .m-lista-num { position: relative; }
 .m-lista-num { font-weight: 600; font-variant-numeric: tabular-nums; }
 .m-tabla { width: 100%; border-collapse: separate; border-spacing: 0 5px; font-variant-numeric: tabular-nums; }
-.m-tabla th { font-size: 11px; font-weight: 500; color: var(--m-suave); text-align: right; padding: 0 var(--e-1); }
+.m-tabla th { font-size: 11px; font-weight: 500; color: var(--m-texto-suave); text-align: right; padding: 0 var(--e-1); }
 .m-tabla th:first-child { text-align: left; width: 42%; }
 .m-tabla td { text-align: right; padding: 0 var(--e-1); font-weight: 600; }
 .m-tabla td:first-child { font-weight: 400; }
@@ -670,21 +672,21 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 .m-embudo-tasa { font-size: 11px; color: var(--verde); background: var(--verde-tenue); padding: 1px 6px; border-radius: var(--radio-pildora); }
 .m-embudo-barra { display: block; height: 10px; width: var(--p); background: var(--verde); border-radius: 5px; }
 .m-embudo-barra.vacia { background: repeating-linear-gradient(45deg, var(--m-rejilla) 0 4px, transparent 4px 8px); border: 1px dashed var(--m-borde); }
-.m-sinmedir strong { color: var(--m-suave); font-weight: 500; }
+.m-sinmedir strong { color: var(--m-texto-suave); font-weight: 500; }
 .m-hall-cab, .m-hallazgo summary { display: grid; grid-template-columns: 52px 1fr 96px 82px 92px; gap: var(--e-15); align-items: center; }
-.m-hall-cab { font-size: 11px; color: var(--m-suave); padding: 0 var(--e-1) var(--e-1); border-bottom: 1px solid var(--m-borde); }
+.m-hall-cab { font-size: 11px; color: var(--m-texto-suave); padding: 0 var(--e-1) var(--e-1); border-bottom: 1px solid var(--m-borde); }
 .m-hallazgo { border-bottom: 1px solid var(--m-borde); }
 .m-hallazgo summary { list-style: none; cursor: pointer; padding: var(--e-15) var(--e-1); }
 .m-hallazgo summary::-webkit-details-marker { display: none; }
 .m-hallazgo summary:hover { background: var(--m-fondo); }
-.m-id { font-weight: 700; color: var(--m-suave); font-variant-numeric: tabular-nums; }
+.m-id { font-weight: 700; color: var(--m-texto-suave); font-variant-numeric: tabular-nums; }
 .m-hall-tit { font-weight: 600; }
 .m-chip { font-size: 11.5px; color: var(--texto-suave); }
 .m-grav { justify-self: start; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: var(--radio-pildora); }
 .m-grav.alta { color: var(--m-alerta); background: color-mix(in srgb, var(--m-alerta) 12%, transparent); }
-.m-grav.media { color: var(--sol); background: color-mix(in srgb, var(--sol) 14%, transparent); }
+.m-grav.media { color: var(--m-sol-texto); background: color-mix(in srgb, var(--sol) 14%, transparent); }
 .m-grav.baja { color: var(--verde); background: var(--verde-tenue); }
-.m-estado { font-size: 11.5px; color: var(--m-suave); }
+.m-estado { font-size: 11.5px; color: var(--m-texto-suave); }
 .m-hall-det { padding: 0 var(--e-1) var(--e-2) calc(52px + var(--e-15) + var(--e-1)); max-width: 820px; color: var(--texto-suave); display: grid; gap: var(--e-1); }
 .m-medicion { list-style: none; display: grid; gap: 2px; }
 .m-medicion li { display: grid; grid-template-columns: 14px 1fr; column-gap: var(--e-15); padding: var(--e-1) 0; border-bottom: 1px solid var(--m-borde); }
@@ -693,7 +695,7 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 .m-semaforo.aviso { background: var(--sol); }
 .m-semaforo.mal { background: var(--m-alerta); }
 .m-med-nom { font-weight: 600; }
-.m-med-det { font-size: var(--m-t-mini); color: var(--m-suave); }
+.m-med-det { font-size: var(--m-t-mini); color: var(--m-texto-suave); }
 .m-metodo summary { cursor: pointer; font-weight: 700; font-size: 15px; }
 .m-metodo p { margin-top: var(--e-1); color: var(--texto-suave); max-width: 820px; }
 .m-cierre { margin: var(--e-45) 0 var(--e-6); padding: var(--e-5) var(--e-4); border-radius: var(--m-radio); background: var(--verde-oscuro); color: var(--crema); text-align: center; }
@@ -716,7 +718,7 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 .muestra button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
 .muestra :focus-visible { outline: 2px solid var(--sol); outline-offset: 2px; }
 .m-select select { font: inherit; font-weight: 500; color: var(--texto); background: none; border: 0; padding-right: var(--e-0); cursor: pointer; }
-.m-segmentado button { padding: 5px var(--e-15); border-radius: 7px; font-weight: 600; color: var(--m-suave); transition: background 0.2s ease, color 0.2s ease; }
+.m-segmentado button { padding: 5px var(--e-15); border-radius: 7px; font-weight: 600; color: var(--m-texto-suave); transition: background 0.2s ease, color 0.2s ease; }
 .m-segmentado button[aria-pressed="true"] { background: var(--verde-oscuro); color: var(--crema); }
 .m-pestanas button.m-pestana { padding: 4px 10px; }
 .m-pestana[aria-pressed="true"] { background: var(--m-tarjeta); color: var(--texto); box-shadow: var(--sombra); }
@@ -729,7 +731,7 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 .m-lectura { align-self: flex-start; margin-top: 2px; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: var(--radio-pildora); }
 .m-lectura.sube { color: var(--verde); background: var(--verde-tenue); }
 .m-lectura.baja { color: var(--m-alerta); background: color-mix(in srgb, var(--m-alerta) 12%, transparent); }
-.m-lectura.neutra { color: var(--m-suave); background: var(--m-fondo); font-weight: 600; }
+.m-lectura.neutra { color: var(--m-texto-suave); background: var(--m-fondo); font-weight: 600; }
 .m-grafico-barra { display: flex; align-items: center; gap: var(--e-2); flex-wrap: wrap; padding: var(--e-15) var(--e-25) 0; }
 .m-grafico-titulo { font-weight: 700; font-size: var(--m-t-ui); margin-right: auto; }
 .m-leyenda { padding: 0; }
@@ -741,22 +743,22 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 .m-guia { stroke: var(--m-suave); stroke-width: 1; stroke-dasharray: 3 3; }
 .m-punto { fill: var(--m-tarjeta); stroke: var(--verde); stroke-width: 2; }
 .m-captura { fill: transparent; cursor: crosshair; }
-.m-sin-grafico { display: grid; place-items: center; min-height: 200px; color: var(--m-suave); }
+.m-sin-grafico { display: grid; place-items: center; min-height: 200px; color: var(--m-texto-suave); }
 .m-tooltip { position: absolute; z-index: 5; pointer-events: none; display: grid; gap: 2px; padding: var(--e-1) var(--e-15); background: var(--verde-oscuro); color: var(--crema); border-radius: 8px; font-size: var(--m-t-mini); box-shadow: var(--sombra); white-space: nowrap; }
 .m-tooltip .m-tip-antes { color: rgba(var(--crema-rgb), 0.7); }
 .m-rejilla-tarjetas .m-ancha { grid-column: 1 / -1; }
 .m-lista-barra { transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-.m-nueva { font-size: 10.5px; font-weight: 700; color: var(--sol); margin-left: 4px; }
+.m-nueva { font-size: 10.5px; font-weight: 700; color: var(--m-sol-texto); margin-left: 4px; }
 .m-delta { font-size: 11px; font-weight: 600; color: var(--verde); margin-left: 4px; }
 .m-tabla tr.elegida td { color: var(--verde-oscuro); }
 .m-tabla tr.elegida .m-lista-barra { background: color-mix(in srgb, var(--verde) 35%, var(--verde-tenue)); }
 .m-estado.resuelto { color: var(--verde); font-weight: 700; }
-.m-estado.en_curso { color: var(--sol); font-weight: 700; }
+.m-estado.en_curso { color: var(--m-sol-texto); font-weight: 700; }
 .m-resumen { margin-bottom: var(--e-15); color: var(--texto-suave); }
 .m-si { font-size: 11.5px; font-weight: 700; }
 .m-si.si { color: var(--verde); }
-.m-si.no { color: var(--m-suave); font-weight: 500; }
-.m-en-su-lugar { display: block; font-size: 11.5px; color: var(--m-suave); }
+.m-si.no { color: var(--m-texto-suave); font-weight: 500; }
+.m-en-su-lugar { display: block; font-size: 11.5px; color: var(--m-texto-suave); }
 .m-consulta th:not(:first-child), .m-consulta td:not(:first-child) { width: 76px; }
 .m-sin-semaforo { grid-template-columns: 1fr !important; }
 .m-noscript { margin-top: var(--e-2); }
@@ -768,6 +770,10 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 @media (prefers-reduced-motion: reduce) {
   .muestra * { transition: none !important; animation: none !important; }
 }
+.m-datos { margin: var(--e-1) 0 var(--e-15); font-size: var(--m-t-mini); }
+.m-datos summary { cursor: pointer; color: var(--m-texto-suave); font-weight: 600; width: max-content; }
+.m-datos .m-tabla { margin-top: var(--e-1); }
+.m-datos .m-izq { text-align: left; font-weight: 400; }
 
 .m-marca { display: flex; align-items: center; gap: var(--e-15); min-width: 0; }
 .m-marca img { display: block; max-height: 32px; max-width: 160px; width: auto; }
@@ -842,7 +848,7 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 </main>
 
 <script>
-window.MUESTRA={"empresa":"Autoescuela Velaria","isla":"Tenerife","web":"autoescuelavelaria.example","competidores":["Autoescuela Dársena","Autoescuela Brezal","Autoescuela Lumbre"],"sedes":["Santa Cruz","La Laguna","La Orotava","Adeje"],"textos":{"entradilla":"Muestra con una empresa, una agencia y unos datos inventados: así recibe el panel el cliente de la agencia.","aviso":"Así cambia en tres meses, con cifras inventadas. No es un resultado prometido: cada negocio parte de un sitio distinto.","todas_las_sedes":"Todas las sedes","sede":"Sede de {}","subtitulo":["Auditoría de partida","Así cambia en tres meses"],"titulo_embudo":"Del interés a la matrícula","nota_sedes":["Adeje: categoría y horario mal (F-04).","Adeje, con la ficha corregida (F-04), es la que más mejora en llamadas."],"nota_embudo":[null,"Matrículas: todas las que tienen el origen anotado, vengan o no de la web, desde el segundo mes (F-05)."],"nota_campanas":"Las fichas de Google llevan una campaña por sede para saber de cuál viene cada visita.","nota_ia":[null,"No se comparan con la partida: desde F-03 solo cuenta a quien acepta las cookies."],"pie_consulta":"Consulta puntual hecha a mano: una conversación nueva por pregunta, sin sesión iniciada, desde Tenerife. Es una foto, no un seguimiento. Los competidores también son inventados.","nota_consulta":[null,"Con 10 preguntas y una sola consulta, la diferencia no es concluyente."]},"canales":[["Búsqueda orgánica",3560,3690],["Directo",1480,1560],["Fichas de Google",1140,1390],["Redes sociales",690,820],["Referidos",380,430],["Otros",148,219],["Asistentes de IA",22,41]],"fuentes":[["google / organic",3420,3530],["(direct) / (none)",1480,1560],["google / gbp",1140,1390],["instagram.com / referral",520,610],["facebook.com / referral",170,210],["directorio de autoescuelas / referral",210,240],["bing / organic",140,160],["comparador de precios / referral",170,190],["otros",148,219],["chatgpt.com / referral",18,33],["gemini.google.com / referral",2,5],["perplexity.ai / referral",1,2],["copilot.microsoft.com / referral",1,1]],"campanas":[["gbp_santacruz",410,450],["gbp_lalaguna",380,430],["gbp_orotava",190,230],["gbp_adeje",160,280]],"paginas_vistas":[["/",2950,3010],["/precios",1310,1420],["/permiso-b",980,1040],["/contacto",620,650],["/permiso-moto",410,450],["/la-laguna",null,380],["/adeje",null,290]],"paginas_entrada":[["/",2410,2380],["/precios",980,1060],["/permiso-b",760,800],["/permiso-moto",330,350],["/la-laguna",null,330],["/adeje",null,250],["/contacto",210,220]],"llamadas_ficha":[[61,54,29,18],[66,63,34,41]],"notas_ficha":[["4,6","4,7","4,4","3,9"],["4,6","4,7","4,5","4,2"]],"embudo":[["Visitas a la web",7420,8150],["Empiezan el formulario",402,455],["Envían el formulario",121,163],["Matrícula",null,58]],"ia_asistentes":[["ChatGPT",18,33],["Gemini",2,5],["Perplexity",1,2],["Copilot",1,1]],"hallazgos":[{"id":"F-01","gravedad":"alta","etapa":"Convertir","titulo":"En el móvil no se mide el clic en el teléfono","que_pasa":"El botón de llamar de la cabecera móvil no lanza ningún evento. Las llamadas que ves en Analytics son solo las del ordenador, y el teléfono se pulsa sobre todo desde el móvil.","propuesta":"Medir el clic en todos los botones de teléfono, con la sede como dato.","estado":["pendiente","resuelto"]},{"id":"F-02","gravedad":"alta","etapa":"Convertir","titulo":"No se sabe a qué sede va cada formulario","que_pasa":"El formulario de matrícula se envía igual desde las cuatro sedes, sin indicar cuál. No se puede saber qué sede capta más alumnos por la web.","propuesta":"Añadir la sede al formulario y al evento.","estado":["pendiente","resuelto"]},{"id":"F-03","resuelto":"2026-08-31","gravedad":"alta","etapa":"Medición","titulo":"Analytics se carga antes de que el visitante acepte las cookies","que_pasa":"El banner de cookies aparece, pero Analytics ya se ha cargado antes de que el visitante decida. Es un riesgo legal y, además, mezcla datos que no deberían estar.","propuesta":"Cargar las etiquetas solo tras aceptar (modo de consentimiento básico).","estado":["pendiente","resuelto"],"nota_tres_meses":"Desde el arreglo, Analytics solo cuenta a quien acepta las cookies: sus cifras ya no se comparan con la partida. Search Console y los datos de las propias fichas (llamadas, reseñas y nota) no dependen de las cookies y sí se comparan"},{"id":"F-04","gravedad":"media","etapa":"Atraer","titulo":"La ficha de Adeje tiene la categoría y el horario mal","que_pasa":"La ficha de Adeje está en la categoría «Escuela» en lugar de «Autoescuela» y tiene el horario de invierno. Es la sede con menos visitas y la peor nota.","propuesta":"Corregir categoría y horario, y pedir reseñas a los alumnos que aprueban.","estado":["pendiente","resuelto"]},{"id":"F-05","gravedad":"media","etapa":"Vender","titulo":"Las matrículas no registran de dónde vino el alumno","que_pasa":"Cuando alguien se matricula, nadie anota si llegó por Google, por la ficha, por Instagram o por un amigo. Sin ese dato no se puede saber qué canal trae alumnos, solo qué canal trae visitas.","propuesta":"Una pregunta de una línea en la hoja de matrícula; la anota la recepción.","estado":["pendiente","resuelto"]},{"id":"F-06","gravedad":"media","etapa":"Atraer","titulo":"Las sedes no tienen página propia","que_pasa":"Todas las sedes enlazan a la portada. Google y los asistentes de IA no tienen una página que asocie la marca con La Laguna, Adeje o La Orotava.","propuesta":"Una página por sede, con dirección, horario, permisos que se imparten y reseñas.","estado":["pendiente","en_curso"],"nota_tres_meses":"2 de 4 páginas publicadas"},{"id":"F-07","gravedad":"media","etapa":"Atraer","titulo":"Los asistentes de IA no la nombran en la mayoría de preguntas","que_pasa":"En una consulta hecha a mano, ChatGPT la nombra en 3 de 10 preguntas y Gemini en 2. En el resto citan directorios de reseñas y a competidores con más reseñas y página por sede.","propuesta":"Páginas por sede (F-06), reseñas y precios legibles (F-08); repetir la consulta más adelante.","estado":["pendiente","en_curso"],"nota_tres_meses":"ChatGPT la nombra en 5 de 10 y Gemini en 4; con 10 preguntas, la diferencia no es concluyente"},{"id":"F-08","gravedad":"baja","etapa":"Atraer","titulo":"Los precios están en un PDF escaneado","que_pasa":"La tabla de precios es una imagen dentro de un PDF. Ni Google ni los asistentes la pueden leer, y «cuánto cuesta sacarse el carnet» es una pregunta habitual.","propuesta":"Pasar los precios a texto en /precios.","estado":["pendiente","pendiente"]}],"medicion":[["Google Analytics 4",["ok","Instalado y recibiendo datos"],["ok","Instalado y recibiendo datos"]],["Tag Manager",["aviso","3 etiquetas antiguas sin uso"],["ok","Limpiado"]],["Eventos clave",["mal","El móvil sin medir y sin sede (F-01, F-02)"],["ok","Llamada y formulario, con sede"]],["Consentimiento de cookies",["mal","Carga antes de aceptar (F-03)"],["ok","Solo tras aceptar"]],["Search Console",["ok","Verificado"],["ok","Verificado"]],["Fichas de Google",["aviso","1 de 4 con errores (F-04)"],["ok","Las 4 correctas"]],["Origen de las matrículas",["mal","No se registra (F-05)"],["ok","Se anota desde el 2.º mes"]]],"como_te_leen":[["robots.txt deja pasar a los rastreadores de IA","Sí","Sí"],["Datos estructurados de autoescuela con sus sedes","Solo la sede central","2 de 4 sedes"],["Precios legibles como texto","No (F-08)","No (F-08)"],["Una página por sede","No (F-06)","2 de 4"],["llms.txt","No existe","No existe"]],"nota_llms":"Se registra, pero no se propone como mejora: hoy no hay pruebas públicas de que los asistentes usen llms.txt.","consulta":[["autoescuela en La Laguna",[true,true],[false,true],"Autoescuela Dársena"],["mejor autoescuela en Santa Cruz de Tenerife",[true,true],[true,true],"Dársena y Brezal (junto a Velaria)"],["autoescuela barata en Adeje",[false,true],[false,false],"Directorios de reseñas"],["driving school in Adeje English",[false,true],[false,true],"Autoescuela Lumbre"],["sacar el carnet de moto en La Orotava",[false,false],[false,false],"Autoescuela Brezal"],["curso intensivo de carnet en Tenerife",[true,true],[true,true],"Dársena (junto a Velaria)"],["cuánto cuesta sacarse el carnet en Tenerife",[false,false],[false,false],"Directorios y una web de comparación"],["autoescuela con buenas opiniones en La Laguna",[false,false],[false,false],"Autoescuela Dársena"],["autoescuela cerca de La Orotava",[false,false],[false,false],"Autoescuela Brezal"],["carnet de camión en Tenerife",[false,false],[false,false],"Autoescuela Lumbre (Velaria no lo ofrece)"]],"periodos":{"partida":{"nombre":"Partida","desde":"2026-06-01","hasta":"2026-08-31","fechas":["2026-06-01","2026-06-02","2026-06-03","2026-06-04","2026-06-05","2026-06-06","2026-06-07","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-13","2026-06-14","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-19","2026-06-20","2026-06-21","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-27","2026-06-28","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-04","2026-07-05","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-11","2026-07-12","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-18","2026-07-19","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-25","2026-07-26","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-01","2026-08-02","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-08","2026-08-09","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-15","2026-08-16","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-22","2026-08-23","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-29","2026-08-30","2026-08-31"]}},"kpis":[{"id":"visitas","etapa":"Atraer","nombre":"Visitas a la web","partida":{"total":7420,"nota":null,"serie":[91,97,114,89,105,66,53,103,85,98,90,87,54,60,112,99,101,103,106,63,62,112,107,90,103,99,59,64,123,102,88,83,114,56,60,95,111,91,90,85,61,50,87,92,107,100,115,68,52,82,93,101,82,117,64,64,89,106,93,112,114,45,46,77,86,73,62,79,54,50,76,63,69,69,66,39,38,74,61,67,84,73,45,43,72,87,61,84,79,51,38,90],"por_sede":null,"series_sede":null},"lectura":null},{"id":"clics_google","etapa":"Atraer","nombre":"Clics desde Google","partida":{"total":2910,"nota":null,"serie":[45,32,42,38,43,20,24,42,46,41,38,42,24,20,43,47,42,33,47,26,24,45,43,41,34,45,22,22,33,32,44,42,45,20,22,43,42,32,34,39,22,26,38,36,37,37,42,23,26,39,40,42,35,34,25,24,33,38,43,43,35,19,16,28,30,25,28,30,17,14,31,27,27,33,24,18,21,25,23,28,27,27,21,16,25,29,25,25,30,17,16,31],"por_sede":null,"series_sede":null},"lectura":null},{"id":"fichas","etapa":"Atraer","nombre":"Visitas desde las fichas","partida":{"total":1140,"nota":null,"serie":[16,16,18,14,16,11,9,17,16,15,16,14,9,11,14,15,15,18,15,10,8,16,19,14,16,15,10,10,16,14,15,16,13,11,8,15,13,15,16,13,11,8,13,14,16,13,18,9,10,16,15,16,15,16,10,9,14,16,13,13,15,9,7,13,10,11,13,11,6,7,11,12,10,11,11,7,5,13,10,12,11,9,8,6,12,9,12,11,11,6,6,12],"por_sede":[410,380,190,160],"series_sede":[[5,6,7,6,6,3,3,7,5,5,6,5,3,4,5,6,4,7,5,4,3,5,7,5,6,5,4,3,6,6,5,6,6,4,3,5,4,6,6,5,4,3,5,5,5,5,7,4,3,6,5,6,6,5,3,3,6,6,4,5,5,3,3,5,3,4,5,4,2,2,4,4,3,4,4,2,2,5,3,4,4,3,3,2,5,3,5,3,5,2,2,4],[6,5,6,4,5,4,3,6,5,6,5,4,3,3,5,5,6,5,5,3,2,6,6,5,4,5,4,3,6,4,5,5,4,3,3,5,4,5,6,4,4,3,4,5,6,4,6,3,3,6,5,6,4,6,3,3,4,5,5,5,6,2,3,4,3,4,4,4,2,2,4,4,4,4,4,3,1,4,4,4,4,3,3,2,3,3,4,4,3,2,2,4],[3,2,3,2,3,2,2,2,3,2,3,2,2,2,2,2,3,3,3,1,2,3,3,2,3,3,1,2,2,2,3,3,2,2,1,3,3,2,2,2,2,1,2,2,3,2,3,1,2,2,3,2,3,3,2,2,2,3,2,2,2,2,1,2,2,2,2,1,1,2,2,2,1,2,2,1,1,2,2,2,1,2,1,1,2,2,2,2,2,1,1,2],[2,3,2,2,2,2,1,2,3,2,2,3,1,2,2,2,2,3,2,2,1,2,3,2,3,2,1,2,2,2,2,2,1,2,1,2,2,2,2,2,1,1,2,2,2,2,2,1,2,2,2,2,2,2,2,1,2,2,2,1,2,2,0,2,2,1,2,2,1,1,1,2,2,1,1,1,1,2,1,2,2,1,1,1,2,1,1,2,1,1,1,2]]},"lectura":null},{"id":"ia","etapa":"Atraer","nombre":"Visitas desde IA","partida":{"total":22,"nota":null,"serie":[0,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0,0,0],"por_sede":null,"series_sede":null},"lectura":null},{"id":"llamadas","etapa":"Convertir","nombre":"Llamadas","partida":{"total":186,"nota":"solo ordenador, F-01","serie":[2,3,2,2,3,1,2,2,3,2,3,3,1,1,3,2,3,3,2,2,1,3,2,3,2,2,1,2,2,3,2,3,2,2,1,3,2,3,3,2,2,1,2,3,2,3,2,1,2,2,3,2,2,2,2,1,3,3,2,2,2,2,1,1,2,2,3,2,1,1,2,2,2,1,2,1,1,2,2,2,2,2,2,1,2,2,2,2,2,1,1,2],"por_sede":null,"series_sede":null},"lectura":null},{"id":"formularios","etapa":"Convertir","nombre":"Formularios","partida":{"total":121,"nota":null,"serie":[2,1,1,2,1,2,1,2,1,2,1,2,1,1,2,2,1,2,2,1,1,1,2,2,1,2,1,2,1,2,2,2,1,1,1,2,1,2,2,1,1,1,2,1,2,2,1,1,1,1,2,1,1,2,1,1,1,2,2,1,2,1,0,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,2,1,0,1,1],"por_sede":null,"series_sede":null},"lectura":null},{"id":"matriculas","etapa":"Vender","nombre":"Matrículas","partida":{"total":null,"nota":"no se anota el origen, F-05","serie":null,"por_sede":null,"series_sede":null},"lectura":null},{"id":"resenas","etapa":"Fidelizar","nombre":"Reseñas nuevas","partida":{"total":18,"nota":null,"serie":[0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0],"por_sede":[6,7,3,2],"series_sede":[[0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]},"lectura":null}],"nsedes":4};
+window.MUESTRA={"empresa":"Autoescuela Velaria","isla":"Tenerife","web":"autoescuelavelaria.example","competidores":["Autoescuela Dársena","Autoescuela Brezal","Autoescuela Lumbre"],"sedes":["Santa Cruz","La Laguna","La Orotava","Adeje"],"textos":{"entradilla":"Muestra con una empresa, una agencia y unos datos inventados: así recibe el panel el cliente de la agencia.","aviso":"Así cambia en tres meses, con cifras inventadas. No es un resultado prometido: cada negocio parte de un sitio distinto.","todas_las_sedes":"Todas las sedes","sede":"Sede de {}","subtitulo":["Auditoría de partida","Así cambia en tres meses"],"titulo_embudo":"Del interés a la matrícula","nota_sedes":["Adeje: categoría y horario mal (F-04).","Adeje, con la ficha corregida (F-04), es la que más mejora en llamadas."],"nota_embudo":[null,"Matrículas: todas las que tienen el origen anotado, vengan o no de la web, desde el segundo mes (F-05)."],"nota_campanas":"Las fichas de Google llevan una campaña por sede para saber de cuál viene cada visita.","nota_ia":[null,"No se comparan con la partida: desde F-03 solo cuenta a quien acepta las cookies."],"pie_consulta":"Consulta puntual hecha a mano: una conversación nueva por pregunta, sin sesión iniciada, desde Tenerife. Es una foto, no un seguimiento. Los competidores también son inventados.","nota_consulta":[null,"Con 10 preguntas y una sola consulta, la diferencia no es concluyente."]},"canales":[["Búsqueda orgánica",3560,3690],["Directo",1480,1560],["Fichas de Google",1140,1390],["Redes sociales",690,820],["Referidos",380,430],["Otros",148,219],["Asistentes de IA",22,41]],"fuentes":[["google / organic",3420,3530],["(direct) / (none)",1480,1560],["google / gbp",1140,1390],["instagram.com / referral",520,610],["facebook.com / referral",170,210],["directorio de autoescuelas / referral",210,240],["bing / organic",140,160],["comparador de precios / referral",170,190],["otros",148,219],["chatgpt.com / referral",18,33],["gemini.google.com / referral",2,5],["perplexity.ai / referral",1,2],["copilot.microsoft.com / referral",1,1]],"campanas":[["gbp_santacruz",410,450],["gbp_lalaguna",380,430],["gbp_orotava",190,230],["gbp_adeje",160,280]],"paginas_vistas":[["/",2950,3010],["/precios",1310,1420],["/permiso-b",980,1040],["/contacto",620,650],["/permiso-moto",410,450],["/la-laguna",null,380],["/adeje",null,290]],"paginas_entrada":[["/",2410,2380],["/precios",980,1060],["/permiso-b",760,800],["/permiso-moto",330,350],["/la-laguna",null,330],["/adeje",null,250],["/contacto",210,220]],"llamadas_ficha":[[61,54,29,18],[66,63,34,41]],"notas_ficha":[["4,6","4,7","4,4","3,9"],["4,6","4,7","4,5","4,2"]],"embudo":[["Visitas a la web",7420,8150],["Empiezan el formulario",402,455],["Envían el formulario",121,163],["Matrícula",null,58]],"ia_asistentes":[["ChatGPT",18,33],["Gemini",2,5],["Perplexity",1,2],["Copilot",1,1]],"hallazgos":[{"id":"F-01","gravedad":"alta","etapa":"Convertir","titulo":"En el móvil no se mide el clic en el teléfono","que_pasa":"El botón de llamar de la cabecera móvil no lanza ningún evento. Los clics en el teléfono que ves en Analytics son solo los del ordenador, y el teléfono se pulsa sobre todo desde el móvil.","propuesta":"Medir el clic en todos los botones de teléfono, con la sede como dato.","estado":["pendiente","resuelto"]},{"id":"F-02","gravedad":"alta","etapa":"Convertir","titulo":"No se sabe a qué sede va cada formulario","que_pasa":"El formulario de matrícula se envía igual desde las cuatro sedes, sin indicar cuál. No se puede saber qué sede capta más alumnos por la web.","propuesta":"Añadir la sede al formulario y al evento.","estado":["pendiente","resuelto"]},{"id":"F-03","resuelto":"2026-08-31","gravedad":"alta","etapa":"Medición","titulo":"Analytics se carga antes de que el visitante acepte las cookies","que_pasa":"El banner de cookies aparece, pero Analytics ya se ha cargado antes de que el visitante decida. Es un riesgo legal y, además, mezcla datos que no deberían estar.","propuesta":"Cargar las etiquetas solo tras aceptar (modo de consentimiento básico).","estado":["pendiente","resuelto"],"nota_tres_meses":"Desde el arreglo, Analytics solo cuenta a quien acepta las cookies: sus cifras ya no se comparan con la partida. Search Console y los datos de las propias fichas (llamadas, reseñas y nota) no dependen de las cookies y sí se comparan"},{"id":"F-04","gravedad":"media","etapa":"Atraer","titulo":"La ficha de Adeje tiene la categoría y el horario mal","que_pasa":"La ficha de Adeje está en la categoría «Escuela» en lugar de «Autoescuela» y tiene el horario de invierno. Es la sede con menos visitas y la peor nota.","propuesta":"Corregir categoría y horario, y pedir reseñas a los alumnos que aprueban.","estado":["pendiente","resuelto"]},{"id":"F-05","gravedad":"media","etapa":"Vender","titulo":"Las matrículas no registran de dónde vino el alumno","que_pasa":"Cuando alguien se matricula, nadie anota si llegó por Google, por la ficha, por Instagram o por un amigo. Sin ese dato no se puede saber qué canal trae alumnos, solo qué canal trae visitas.","propuesta":"Una pregunta de una línea en la hoja de matrícula; la anota la recepción.","estado":["pendiente","resuelto"]},{"id":"F-06","gravedad":"media","etapa":"Atraer","titulo":"Las sedes no tienen página propia","que_pasa":"Todas las sedes enlazan a la portada. Google y los asistentes de IA no tienen una página que asocie la marca con La Laguna, Adeje o La Orotava.","propuesta":"Una página por sede, con dirección, horario, permisos que se imparten y reseñas.","estado":["pendiente","en_curso"],"nota_tres_meses":"2 de 4 páginas publicadas"},{"id":"F-07","gravedad":"media","etapa":"Atraer","titulo":"Los asistentes de IA no la nombran en la mayoría de preguntas","que_pasa":"En una consulta hecha a mano, ChatGPT la nombra en 3 de 10 preguntas y Gemini en 2. En el resto citan directorios de reseñas y a competidores con más reseñas y página por sede.","propuesta":"Páginas por sede (F-06), reseñas y precios legibles (F-08); repetir la consulta más adelante.","estado":["pendiente","en_curso"],"nota_tres_meses":"ChatGPT la nombra en 5 de 10 y Gemini en 4; con 10 preguntas, la diferencia no es concluyente"},{"id":"F-08","gravedad":"baja","etapa":"Atraer","titulo":"Los precios están en un PDF escaneado","que_pasa":"La tabla de precios es una imagen dentro de un PDF. Publicarla como texto facilita que buscadores y asistentes la lean y la citen. En la consulta hecha a mano, ni ChatGPT ni Gemini la nombran cuando se les pregunta cuánto cuesta sacarse el carnet en Tenerife.","propuesta":"Pasar los precios a texto en /precios.","estado":["pendiente","pendiente"]}],"medicion":[["Google Analytics 4",["ok","Instalado y recibiendo datos"],["ok","Instalado y recibiendo datos"]],["Tag Manager",["aviso","3 etiquetas antiguas sin uso"],["ok","Limpiado"]],["Eventos clave",["mal","El móvil sin medir y sin sede (F-01, F-02)"],["ok","Clic en teléfono y formulario, con sede"]],["Consentimiento de cookies",["mal","Carga antes de aceptar (F-03)"],["ok","Solo tras aceptar"]],["Search Console",["ok","Verificado"],["ok","Verificado"]],["Fichas de Google",["aviso","1 de 4 con errores (F-04)"],["ok","Las 4 correctas"]],["Origen de las matrículas",["mal","No se registra (F-05)"],["ok","Se anota desde el 2.º mes"]]],"como_te_leen":[["robots.txt deja pasar a los rastreadores de IA","Sí","Sí"],["Datos estructurados de autoescuela con sus sedes","Solo la sede central","2 de 4 sedes"],["Precios legibles como texto","No (F-08)","No (F-08)"],["Una página por sede","No (F-06)","2 de 4"],["llms.txt","No existe","No existe"]],"nota_llms":"Se registra, pero no se propone como mejora: hoy no hay pruebas públicas de que los asistentes usen llms.txt.","consulta":[["autoescuela en La Laguna",[true,true],[false,true],"Autoescuela Dársena"],["mejor autoescuela en Santa Cruz de Tenerife",[true,true],[true,true],"Dársena y Brezal (junto a Velaria)"],["autoescuela barata en Adeje",[false,true],[false,false],"Directorios de reseñas"],["driving school in Adeje English",[false,true],[false,true],"Autoescuela Lumbre"],["sacar el carnet de moto en La Orotava",[false,false],[false,false],"Autoescuela Brezal"],["curso intensivo de carnet en Tenerife",[true,true],[true,true],"Dársena (junto a Velaria)"],["cuánto cuesta sacarse el carnet en Tenerife",[false,false],[false,false],"Directorios y una web de comparación"],["autoescuela con buenas opiniones en La Laguna",[false,false],[false,false],"Autoescuela Dársena"],["autoescuela cerca de La Orotava",[false,false],[false,false],"Autoescuela Brezal"],["carnet de camión en Tenerife",[false,false],[false,false],"Autoescuela Lumbre (Velaria no lo ofrece)"]],"periodos":{"partida":{"nombre":"Partida","desde":"2026-06-01","hasta":"2026-08-31","fechas":["2026-06-01","2026-06-02","2026-06-03","2026-06-04","2026-06-05","2026-06-06","2026-06-07","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-13","2026-06-14","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-19","2026-06-20","2026-06-21","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-27","2026-06-28","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-04","2026-07-05","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-11","2026-07-12","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-18","2026-07-19","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-25","2026-07-26","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-01","2026-08-02","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-08","2026-08-09","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-15","2026-08-16","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-22","2026-08-23","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-29","2026-08-30","2026-08-31"]}},"kpis":[{"id":"visitas","etapa":"Atraer","nombre":"Visitas a la web","partida":{"total":7420,"nota":null,"serie":[91,97,114,89,105,66,53,103,85,98,90,87,54,60,112,99,101,103,106,63,62,112,107,90,103,99,59,64,123,102,88,83,114,56,60,95,111,91,90,85,61,50,87,92,107,100,115,68,52,82,93,101,82,117,64,64,89,106,93,112,114,45,46,77,86,73,62,79,54,50,76,63,69,69,66,39,38,74,61,67,84,73,45,43,72,87,61,84,79,51,38,90],"por_sede":null,"series_sede":null},"lectura":null},{"id":"clics_google","etapa":"Atraer","nombre":"Clics desde Google","partida":{"total":2910,"nota":null,"serie":[45,32,42,38,43,20,24,42,46,41,38,42,24,20,43,47,42,33,47,26,24,45,43,41,34,45,22,22,33,32,44,42,45,20,22,43,42,32,34,39,22,26,38,36,37,37,42,23,26,39,40,42,35,34,25,24,33,38,43,43,35,19,16,28,30,25,28,30,17,14,31,27,27,33,24,18,21,25,23,28,27,27,21,16,25,29,25,25,30,17,16,31],"por_sede":null,"series_sede":null},"lectura":null},{"id":"fichas","etapa":"Atraer","nombre":"Visitas desde las fichas","partida":{"total":1140,"nota":null,"serie":[16,16,18,14,16,11,9,17,16,15,16,14,9,11,14,15,15,18,15,10,8,16,19,14,16,15,10,10,16,14,15,16,13,11,8,15,13,15,16,13,11,8,13,14,16,13,18,9,10,16,15,16,15,16,10,9,14,16,13,13,15,9,7,13,10,11,13,11,6,7,11,12,10,11,11,7,5,13,10,12,11,9,8,6,12,9,12,11,11,6,6,12],"por_sede":[410,380,190,160],"series_sede":[[5,6,7,6,6,3,3,7,5,5,6,5,3,4,5,6,4,7,5,4,3,5,7,5,6,5,4,3,6,6,5,6,6,4,3,5,4,6,6,5,4,3,5,5,5,5,7,4,3,6,5,6,6,5,3,3,6,6,4,5,5,3,3,5,3,4,5,4,2,2,4,4,3,4,4,2,2,5,3,4,4,3,3,2,5,3,5,3,5,2,2,4],[6,5,6,4,5,4,3,6,5,6,5,4,3,3,5,5,6,5,5,3,2,6,6,5,4,5,4,3,6,4,5,5,4,3,3,5,4,5,6,4,4,3,4,5,6,4,6,3,3,6,5,6,4,6,3,3,4,5,5,5,6,2,3,4,3,4,4,4,2,2,4,4,4,4,4,3,1,4,4,4,4,3,3,2,3,3,4,4,3,2,2,4],[3,2,3,2,3,2,2,2,3,2,3,2,2,2,2,2,3,3,3,1,2,3,3,2,3,3,1,2,2,2,3,3,2,2,1,3,3,2,2,2,2,1,2,2,3,2,3,1,2,2,3,2,3,3,2,2,2,3,2,2,2,2,1,2,2,2,2,1,1,2,2,2,1,2,2,1,1,2,2,2,1,2,1,1,2,2,2,2,2,1,1,2],[2,3,2,2,2,2,1,2,3,2,2,3,1,2,2,2,2,3,2,2,1,2,3,2,3,2,1,2,2,2,2,2,1,2,1,2,2,2,2,2,1,1,2,2,2,2,2,1,2,2,2,2,2,2,2,1,2,2,2,1,2,2,0,2,2,1,2,2,1,1,1,2,2,1,1,1,1,2,1,2,2,1,1,1,2,1,1,2,1,1,1,2]]},"lectura":null},{"id":"ia","etapa":"Atraer","nombre":"Visitas desde IA","partida":{"total":22,"nota":null,"serie":[0,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0,0,0],"por_sede":null,"series_sede":null},"lectura":null},{"id":"llamadas","etapa":"Convertir","nombre":"Clics en teléfono","partida":{"total":186,"nota":"solo ordenador, F-01","serie":[2,3,2,2,3,1,2,2,3,2,3,3,1,1,3,2,3,3,2,2,1,3,2,3,2,2,1,2,2,3,2,3,2,2,1,3,2,3,3,2,2,1,2,3,2,3,2,1,2,2,3,2,2,2,2,1,3,3,2,2,2,2,1,1,2,2,3,2,1,1,2,2,2,1,2,1,1,2,2,2,2,2,2,1,2,2,2,2,2,1,1,2],"por_sede":null,"series_sede":null},"lectura":null},{"id":"formularios","etapa":"Convertir","nombre":"Formularios","partida":{"total":121,"nota":null,"serie":[2,1,1,2,1,2,1,2,1,2,1,2,1,1,2,2,1,2,2,1,1,1,2,2,1,2,1,2,1,2,2,2,1,1,1,2,1,2,2,1,1,1,2,1,2,2,1,1,1,1,2,1,1,2,1,1,1,2,2,1,2,1,0,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,2,1,0,1,1],"por_sede":null,"series_sede":null},"lectura":null},{"id":"matriculas","etapa":"Vender","nombre":"Matrículas","partida":{"total":null,"nota":"no se anota el origen, F-05","serie":null,"por_sede":null,"series_sede":null},"lectura":null},{"id":"resenas","etapa":"Fidelizar","nombre":"Reseñas nuevas","partida":{"total":18,"nota":null,"serie":[0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0],"por_sede":[6,7,3,2],"series_sede":[[0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]},"lectura":null}],"nsedes":4};
 </script>
 <script>
 document.getElementById('m-sin-js').hidden = true;
@@ -950,6 +956,19 @@ document.getElementById('m-sin-js').hidden = true;
     return 10 * p;
   }
 
+  function rangoTxt(p) {
+    return p.dias === 1 ? fecha(p.desde) : fecha(p.desde) + ' a ' + fecha(p.hasta) + (p.dias < 7 ? ' (semana incompleta)' : p.dias > 7 ? ' (' + p.dias + ' días)' : '');
+  }
+
+  // Alternativa al gráfico (WCAG 1.1.1): las mismas cifras en una tabla plegada. Conserva si estaba abierta.
+  function tablaDatos(id, cabeceras, filas) {
+    var previa = document.getElementById(id), abierta = previa && previa.open;
+    return '<details class="m-datos" id="' + id + '"' + (abierta ? ' open' : '') + '><summary>Ver datos</summary><table class="m-tabla"><thead><tr>' +
+      cabeceras.map(function (c, j) { return '<th' + (j ? '' : ' scope="col" class="m-izq"') + '>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      filas.map(function (f) { return '<tr>' + f.map(function (v, j) { return j ? '<td>' + (v === null ? '' : num(v)) + '</td>' : '<th scope="row" class="m-izq">' + esc(v) + '</th>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></details>';
+  }
+
   var puntos = [];
   function graficoPrincipal() {
     var k = kpiPor(estado.kpi), per = estado.periodo, caja = $('#m-grafico');
@@ -1004,6 +1023,15 @@ document.getElementById('m-sin-js').hidden = true;
     g.forEach(function (p, i) { if (i % cada === 0) s += '<text class="m-eje" x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + fecha(p.desde) + '</text>'; });
     s += '<line class="m-guia" id="m-guia" x1="0" x2="0" y1="' + mt + '" y2="' + (mt + ih) + '" visibility="hidden"/><circle class="m-punto" id="m-punto" r="4" visibility="hidden"/>';
     s += '<rect class="m-captura" x="' + ml + '" y="' + mt + '" width="' + iw + '" height="' + ih + '"/></svg>';
+    var cab = [estado.agrupar === 'semana' ? 'Semana' : 'Día', tres() ? nombrePer('tres_meses') : k.nombre];
+    if (antes) cab.push(nombrePer('partida'));
+    if (sec) cab.push('Formularios');
+    s += tablaDatos('m-datos-principal', cab, g.map(function (p, i) {
+      var f = [rangoTxt(p), p.v];
+      if (antes) f.push(antes[i] ? antes[i].v : null);
+      if (sec) f.push(sec[i].v);
+      return f;
+    }));
     caja.innerHTML = s;
     if (!reducir) { caja.classList.remove('entra'); void caja.offsetWidth; caja.classList.add('entra'); }
 
@@ -1022,7 +1050,7 @@ document.getElementById('m-sin-js').hidden = true;
       var q = puntos[i], esc_ = svg.getBoundingClientRect().width / W;
       guia.setAttribute('x1', q.x); guia.setAttribute('x2', q.x); guia.setAttribute('visibility', 'visible');
       punto.setAttribute('cx', q.x); punto.setAttribute('cy', q.y); punto.setAttribute('visibility', 'visible');
-      var rango = q.p.dias === 1 ? fecha(q.p.desde) : fecha(q.p.desde) + ' a ' + fecha(q.p.hasta) + (q.p.dias < 7 ? ' (semana incompleta)' : q.p.dias > 7 ? ' (' + q.p.dias + ' días)' : '');
+      var rango = rangoTxt(q.p);
       var html = '<strong>' + esc(rango) + '</strong><span>' + esc(kpiPor(estado.kpi).nombre) + ': ' + num(q.p.v) + '</span>';
       if (q.antes !== null) html += '<span class="m-tip-antes">' + esc(nombrePer('partida')) + ': ' + num(q.antes) + '</span>';
       if (q.sec !== null) html += '<span>Formularios: ' + num(q.sec) + '</span>';
@@ -1064,7 +1092,7 @@ document.getElementById('m-sin-js').hidden = true;
     [0, vmax / 2, vmax].forEach(function (v) { s += '<line class="m-rejilla" x1="' + ml + '" x2="' + (W - 10) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text class="m-eje" x="' + (ml - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + num(v) + '</text>'; });
     s += '<polyline class="m-linea" points="' + semanas.map(function (p, j) { return x(j).toFixed(1) + ',' + y(p.v).toFixed(1); }).join(' ') + '"/>';
     semanas.forEach(function (p, j) { if (j % 4 === 0) s += '<text class="m-eje" x="' + x(j).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (j === 0 ? 'start' : j >= n - 1 ? 'end' : 'middle') + '">' + fecha(p.desde) + '</text>'; });
-    return s + '</svg>';
+    return s + '</svg>' + tablaDatos('m-datos-ia', ['Semana desde', 'Visitas desde IA'], semanas.map(function (p) { return [fecha(p.desde), p.v]; }));
   }
 
   // ---------- piezas del panel ----------
@@ -1132,7 +1160,7 @@ document.getElementById('m-sin-js').hidden = true;
       var delta = '';
       html += '<tr' + marca + '><td><span class="m-lista-barra" style="--p:' + (fichas[j] / max * 100).toFixed(0) + '%"></span><span class="m-lista-et">' + esc(s) + '</span></td><td>' + num(fichas[j]) + delta + '</td><td>' + num(M.llamadas_ficha[i][j]) + '</td><td>' + num(res[j]) + '</td><td>' + esc(M.notas_ficha[i][j]) + '</td></tr>';
     });
-    html += '</tbody></table><p class="m-pie">Visitas desde la ficha de Google de cada sede; llamadas, reseñas y nota de la propia ficha (no son las llamadas de la web).' + (tx('nota_sedes') ? ' ' + esc(tx('nota_sedes')) : '') + '</p>';
+    html += '</tbody></table><p class="m-pie">Visitas a la web desde la ficha de Google de cada sede. Llamadas: clics en el botón de llamar de la ficha, no los clics en el teléfono de la web. Reseñas y nota, también de la ficha.' + (tx('nota_sedes') ? ' ' + esc(tx('nota_sedes')) : '') + '</p>';
     $('.m-cuerpo', tarjeta('sedes')).innerHTML = html;
   }
 
@@ -1200,7 +1228,18 @@ document.getElementById('m-sin-js').hidden = true;
     $('.m-cuerpo', t).innerHTML = html;
   }
 
+  // Repintar sustituye los botones con innerHTML: se guarda qué control tenía el foco y se devuelve al equivalente.
+  function claveFoco(el) {
+    if (!el || !el.closest || !el.closest('.muestra')) return null;
+    if (el.dataset && el.dataset.kpi) return '.m-kpi[data-kpi="' + el.dataset.kpi + '"]';
+    var t = el.closest('[data-tarjeta]');
+    if (el.classList.contains('m-pestana') && t) return '[data-tarjeta="' + t.dataset.tarjeta + '"] .m-pestana[data-i="' + el.dataset.i + '"]';
+    if (el.closest('#m-grafico') && el.tagName.toLowerCase() === 'svg') return '#m-grafico svg';
+    return null;
+  }
+
   function pintar() {
+    var clave = claveFoco(document.activeElement);
     pintarControles();
     pintarKpis();
     graficoPrincipal();
@@ -1211,6 +1250,10 @@ document.getElementById('m-sin-js').hidden = true;
     pintarHallazgos();
     pintarMedicion();
     pintarIA();
+    if (clave && (!document.activeElement || document.activeElement === document.body)) {
+      var nuevo = $(clave);
+      if (nuevo) nuevo.focus({ preventScroll: true });
+    }
   }
 
   // ---------- arranque ----------
@@ -1228,7 +1271,14 @@ document.getElementById('m-sin-js').hidden = true;
   ['#m-controles', '#m-principal', '#m-tarjetas'].forEach(function (s) { $(s).hidden = false; });
   if ($('#m-estatico')) $('#m-estatico').hidden = true;
   var espera;
-  window.addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(graficoPrincipal, 150); });
+  window.addEventListener('resize', function () {
+    clearTimeout(espera);
+    espera = setTimeout(function () {
+      var clave = claveFoco(document.activeElement);
+      graficoPrincipal();
+      if (clave && document.activeElement === document.body && $(clave)) $(clave).focus({ preventScroll: true });
+    }, 150);
+  });
   pintar();
 })();
 

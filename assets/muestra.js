@@ -104,6 +104,19 @@
     return 10 * p;
   }
 
+  function rangoTxt(p) {
+    return p.dias === 1 ? fecha(p.desde) : fecha(p.desde) + ' a ' + fecha(p.hasta) + (p.dias < 7 ? ' (semana incompleta)' : p.dias > 7 ? ' (' + p.dias + ' días)' : '');
+  }
+
+  // Alternativa al gráfico (WCAG 1.1.1): las mismas cifras en una tabla plegada. Conserva si estaba abierta.
+  function tablaDatos(id, cabeceras, filas) {
+    var previa = document.getElementById(id), abierta = previa && previa.open;
+    return '<details class="m-datos" id="' + id + '"' + (abierta ? ' open' : '') + '><summary>Ver datos</summary><table class="m-tabla"><thead><tr>' +
+      cabeceras.map(function (c, j) { return '<th' + (j ? '' : ' scope="col" class="m-izq"') + '>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      filas.map(function (f) { return '<tr>' + f.map(function (v, j) { return j ? '<td>' + (v === null ? '' : num(v)) + '</td>' : '<th scope="row" class="m-izq">' + esc(v) + '</th>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></details>';
+  }
+
   var puntos = [];
   function graficoPrincipal() {
     var k = kpiPor(estado.kpi), per = estado.periodo, caja = $('#m-grafico');
@@ -158,6 +171,15 @@
     g.forEach(function (p, i) { if (i % cada === 0) s += '<text class="m-eje" x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + fecha(p.desde) + '</text>'; });
     s += '<line class="m-guia" id="m-guia" x1="0" x2="0" y1="' + mt + '" y2="' + (mt + ih) + '" visibility="hidden"/><circle class="m-punto" id="m-punto" r="4" visibility="hidden"/>';
     s += '<rect class="m-captura" x="' + ml + '" y="' + mt + '" width="' + iw + '" height="' + ih + '"/></svg>';
+    var cab = [estado.agrupar === 'semana' ? 'Semana' : 'Día', tres() ? nombrePer('tres_meses') : k.nombre];
+    if (antes) cab.push(nombrePer('partida'));
+    if (sec) cab.push('Formularios');
+    s += tablaDatos('m-datos-principal', cab, g.map(function (p, i) {
+      var f = [rangoTxt(p), p.v];
+      if (antes) f.push(antes[i] ? antes[i].v : null);
+      if (sec) f.push(sec[i].v);
+      return f;
+    }));
     caja.innerHTML = s;
     if (!reducir) { caja.classList.remove('entra'); void caja.offsetWidth; caja.classList.add('entra'); }
 
@@ -176,7 +198,7 @@
       var q = puntos[i], esc_ = svg.getBoundingClientRect().width / W;
       guia.setAttribute('x1', q.x); guia.setAttribute('x2', q.x); guia.setAttribute('visibility', 'visible');
       punto.setAttribute('cx', q.x); punto.setAttribute('cy', q.y); punto.setAttribute('visibility', 'visible');
-      var rango = q.p.dias === 1 ? fecha(q.p.desde) : fecha(q.p.desde) + ' a ' + fecha(q.p.hasta) + (q.p.dias < 7 ? ' (semana incompleta)' : q.p.dias > 7 ? ' (' + q.p.dias + ' días)' : '');
+      var rango = rangoTxt(q.p);
       var html = '<strong>' + esc(rango) + '</strong><span>' + esc(kpiPor(estado.kpi).nombre) + ': ' + num(q.p.v) + '</span>';
       if (q.antes !== null) html += '<span class="m-tip-antes">' + esc(nombrePer('partida')) + ': ' + num(q.antes) + '</span>';
       if (q.sec !== null) html += '<span>Formularios: ' + num(q.sec) + '</span>';
@@ -218,7 +240,7 @@
     [0, vmax / 2, vmax].forEach(function (v) { s += '<line class="m-rejilla" x1="' + ml + '" x2="' + (W - 10) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text class="m-eje" x="' + (ml - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + num(v) + '</text>'; });
     s += '<polyline class="m-linea" points="' + semanas.map(function (p, j) { return x(j).toFixed(1) + ',' + y(p.v).toFixed(1); }).join(' ') + '"/>';
     semanas.forEach(function (p, j) { if (j % 4 === 0) s += '<text class="m-eje" x="' + x(j).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (j === 0 ? 'start' : j >= n - 1 ? 'end' : 'middle') + '">' + fecha(p.desde) + '</text>'; });
-    return s + '</svg>';
+    return s + '</svg>' + tablaDatos('m-datos-ia', ['Semana desde', 'Visitas desde IA'], semanas.map(function (p) { return [fecha(p.desde), p.v]; }));
   }
 
   // ---------- piezas del panel ----------
@@ -286,7 +308,7 @@
       var delta = '';
       html += '<tr' + marca + '><td><span class="m-lista-barra" style="--p:' + (fichas[j] / max * 100).toFixed(0) + '%"></span><span class="m-lista-et">' + esc(s) + '</span></td><td>' + num(fichas[j]) + delta + '</td><td>' + num(M.llamadas_ficha[i][j]) + '</td><td>' + num(res[j]) + '</td><td>' + esc(M.notas_ficha[i][j]) + '</td></tr>';
     });
-    html += '</tbody></table><p class="m-pie">Visitas desde la ficha de Google de cada sede; llamadas, reseñas y nota de la propia ficha (no son las llamadas de la web).' + (tx('nota_sedes') ? ' ' + esc(tx('nota_sedes')) : '') + '</p>';
+    html += '</tbody></table><p class="m-pie">Visitas a la web desde la ficha de Google de cada sede. Llamadas: clics en el botón de llamar de la ficha, no los clics en el teléfono de la web. Reseñas y nota, también de la ficha.' + (tx('nota_sedes') ? ' ' + esc(tx('nota_sedes')) : '') + '</p>';
     $('.m-cuerpo', tarjeta('sedes')).innerHTML = html;
   }
 
@@ -354,7 +376,18 @@
     $('.m-cuerpo', t).innerHTML = html;
   }
 
+  // Repintar sustituye los botones con innerHTML: se guarda qué control tenía el foco y se devuelve al equivalente.
+  function claveFoco(el) {
+    if (!el || !el.closest || !el.closest('.muestra')) return null;
+    if (el.dataset && el.dataset.kpi) return '.m-kpi[data-kpi="' + el.dataset.kpi + '"]';
+    var t = el.closest('[data-tarjeta]');
+    if (el.classList.contains('m-pestana') && t) return '[data-tarjeta="' + t.dataset.tarjeta + '"] .m-pestana[data-i="' + el.dataset.i + '"]';
+    if (el.closest('#m-grafico') && el.tagName.toLowerCase() === 'svg') return '#m-grafico svg';
+    return null;
+  }
+
   function pintar() {
+    var clave = claveFoco(document.activeElement);
     pintarControles();
     pintarKpis();
     graficoPrincipal();
@@ -365,6 +398,10 @@
     pintarHallazgos();
     pintarMedicion();
     pintarIA();
+    if (clave && (!document.activeElement || document.activeElement === document.body)) {
+      var nuevo = $(clave);
+      if (nuevo) nuevo.focus({ preventScroll: true });
+    }
   }
 
   // ---------- arranque ----------
@@ -382,6 +419,13 @@
   ['#m-controles', '#m-principal', '#m-tarjetas'].forEach(function (s) { $(s).hidden = false; });
   if ($('#m-estatico')) $('#m-estatico').hidden = true;
   var espera;
-  window.addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(graficoPrincipal, 150); });
+  window.addEventListener('resize', function () {
+    clearTimeout(espera);
+    espera = setTimeout(function () {
+      var clave = claveFoco(document.activeElement);
+      graficoPrincipal();
+      if (clave && document.activeElement === document.body && $(clave)) $(clave).focus({ preventScroll: true });
+    }, 150);
+  });
   pintar();
 })();
