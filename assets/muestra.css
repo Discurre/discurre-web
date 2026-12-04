@@ -52,7 +52,7 @@
 
 /* ── Tarjetas ── */
 .m-tarjeta { background: var(--m-tarjeta); border: 1px solid var(--m-borde); border-radius: var(--m-radio); box-shadow: var(--sombra); padding: var(--e-25); margin-bottom: var(--e-2); }
-.m-rejilla-tarjetas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); }
+.m-rejilla-tarjetas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-2); }
 .m-rejilla-tarjetas .m-tarjeta { margin-bottom: 0; }
 .m-rejilla-tarjetas + * { margin-top: var(--e-2); }
 .m-tarjeta-cab { display: flex; align-items: center; justify-content: space-between; gap: var(--e-15); flex-wrap: wrap; margin-bottom: var(--e-2); }
@@ -150,7 +150,7 @@
 /* ── Móvil ── */
 @media (max-width: 760px) {
   .m-insignia { display: none; }
-  .m-rejilla-tarjetas { grid-template-columns: 1fr; }
+  .m-rejilla-tarjetas { grid-template-columns: minmax(0, 1fr); }
   .m-kpis { grid-template-columns: repeat(8, 132px); }
   .m-hall-cab { display: none; }
   .m-hallazgo summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--e-15); }
@@ -164,9 +164,10 @@
 /* ── F4: interacción ── */
 .muestra [hidden] { display: none !important; }
 .m-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.muestra button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+.muestra button:not(.boton) { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
 .muestra :focus-visible { outline: 2px solid var(--sol); outline-offset: 2px; }
-.m-select select { font: inherit; font-weight: 500; color: var(--texto); background: none; border: 0; padding-right: var(--e-0); cursor: pointer; }
+.m-select { max-width: 100%; min-width: 0; }
+.m-select select { min-width: 0; max-width: 100%; text-overflow: ellipsis; font: inherit; font-weight: 500; color: var(--texto); background: none; border: 0; padding-right: var(--e-0); cursor: pointer; }
 .m-segmentado button { padding: 5px var(--e-15); border-radius: 7px; font-weight: 600; color: var(--m-texto-suave); transition: background 0.2s ease, color 0.2s ease; }
 .m-segmentado button[aria-pressed="true"] { background: var(--verde-oscuro); color: var(--crema); }
 .m-pestanas button.m-pestana { padding: 4px 10px; }
@@ -220,6 +221,11 @@
   .m-grafico-barra { padding: var(--e-15) var(--e-2) 0; }
   .m-grafico-caja { padding: var(--e-1) var(--e-0) 0; }
 }
+/* Móvil estrecho: la tabla de sedes (cinco columnas) cabe a 320 px */
+@media (max-width: 400px) {
+  .m-tabla th, .m-tabla td { padding: 0 var(--e-0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .muestra * { transition: none !important; animation: none !important; }
 }
