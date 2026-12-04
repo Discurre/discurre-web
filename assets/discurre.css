@@ -219,7 +219,7 @@ nav {
 .nav-links a { text-decoration: none; color: var(--texto-suave); transition: color 0.15s ease; }
 .nav-links a:hover { color: var(--verde-oscuro); }
 .nav-links a[aria-current="page"] { color: var(--verde-oscuro); border-bottom: 1px solid var(--verde); }
-.nav-boton { min-height: 40px; padding: 0 var(--e-25); font-size: var(--t-menu); }
+.nav-boton { min-height: var(--tactil); padding: 0 var(--e-25); font-size: var(--t-menu); }
 
 /* Zonas táctiles de 44 px en enlaces pequeños, sin mover nada */
 .nav-pill .logo, .nav-links a, footer a { position: relative; }
