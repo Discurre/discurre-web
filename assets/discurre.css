@@ -479,8 +479,9 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 
 /* ── Portada: la auditoría de ejemplo dentro de un marco de navegador (4 dic 2026) ──
    La demo es la página /muestra-auditoria/ en modo ?incrustada=1 (sin su barra,
-   su pie ni su aviso de cookies). En escritorio se usa dentro del marco; en móvil
-   se ve quieta y un toque abre la página entera, para no atrapar el desplazamiento. */
+   su pie ni su aviso de cookies). Con ratón se usa dentro del marco; en móvil y
+   tableta táctil se ve quieta y un toque abre la página entera, para no atrapar
+   el desplazamiento. */
 .demo { width: 100%; max-width: var(--p-ancho-demo); margin: 0; }
 
 .marco {
@@ -512,12 +513,16 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 .demo-boton { display: flex; width: max-content; margin: var(--e-3) auto 0; }
 .demo figcaption { max-width: 560px; margin: var(--e-15) auto 0; text-align: center; font-size: var(--p-pie-foto); color: var(--texto-suave); }
 
+/* Móvil y tableta táctil: la demo quieta; un toque abre la página entera */
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .marco-demo { pointer-events: none; }
+  .marco-abrir { display: block; position: absolute; inset: 0; z-index: 1; }
+}
 @media (max-width: 600px) {
+  .marco-demo { height: var(--p-alto-demo-movil); }
   .inicio { background: linear-gradient(to bottom, var(--verde-tenue) 0%, var(--verde-tenue) 55%, var(--blanco) 55%); }
   .marco { padding: 0 var(--e-1) var(--e-1); }
   .marco-url { transform: none; }
-  .marco-demo { height: var(--p-alto-demo-movil); pointer-events: none; }
-  .marco-abrir { display: block; position: absolute; inset: 0; z-index: 1; }
   .camino-agencias, .camino-logistica { padding: var(--e-3); }
   .sobre-mi-dentro { padding: var(--e-4) var(--e-25); }
 }

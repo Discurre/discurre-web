@@ -23,9 +23,10 @@
 <script>
   /* ?incrustada=1: la muestra dentro del marco de la portada. Sin barra, pie,
      cierre ni aviso de cookies, y sin Analytics: el aviso y la medición son los
-     de la portada. Los enlaces abren en la ventana principal. */
+     de la portada. Los enlaces abren en la ventana principal. Solo dentro de
+     un marco: abierta directamente, la página sale completa. */
   (function () {
-    if (new URLSearchParams(location.search).get('incrustada') !== '1') return;
+    if (window.self === window.top || new URLSearchParams(location.search).get('incrustada') !== '1') return;
     document.documentElement.classList.add('incrustada');
     var base = document.createElement('base');
     base.target = '_top';
