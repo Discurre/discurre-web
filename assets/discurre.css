@@ -95,6 +95,9 @@
   --p-pie-foto: 13px;
   --p-alto-boton: 52px;
   --p-radio-boton: 2px;
+  --p-ancho-demo: 1120px;   /* el ancho de la auditoría de ejemplo */
+  --p-alto-demo: 680px;
+  --p-alto-demo-movil: 520px;
 }
 
 html { scroll-behavior: smooth; }
@@ -474,34 +477,14 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 .cierre-texto p { margin: var(--e-2) auto 0; max-width: var(--p-col-texto); font-size: var(--p-cuerpo); line-height: 1.55; color: rgba(var(--crema-rgb), 0.85); }
 .cierre :focus-visible { outline-color: var(--crema); }
 
-/* ── Portada: movimiento A «Marca blanca» (27 nov 2026) ─────────────────────
-   Todo va bajo .portada (y bajo .iv-prep, la
-   clase que pone el script del inicio), así que agencias, logística, el menú,
-   el pie y el aviso de cookies no cambian.
+/* ── Portada: la auditoría de ejemplo dentro de un marco de navegador (4 dic 2026) ──
+   La demo es la página /muestra-auditoria/ en modo ?incrustada=1 (sin su barra,
+   su pie ni su aviso de cookies). En escritorio se usa dentro del marco; en móvil
+   se ve quieta y un toque abre la página entera, para no atrapar el desplazamiento. */
+.demo { width: 100%; max-width: var(--p-ancho-demo); margin: 0; }
 
-   La pieza del inicio es un informe mensual de muestra que se monta solo:
-   borde, cabecera, la fila «Atraer», la franja «Visibilidad en IA» y, al final,
-   la marca de la agencia en el hueco del logo. Dura 3,6 s y se reproduce una vez.
-   Sin JavaScript, con movimiento reducido o si discurre.js falla, se ve el
-   estado final, quieto. */
-
-.portada {
-  --iv-ancho: 960px;
-  --iv-col-nombre: 110px;
-  --iv-mes: clamp(26px, 2.8vw, 36px);
-  --iv-valor: 34px;
-  --iv-valor-movil: 26px;
-  --iv-texto-movil: 14px;
-  --iv-linea-alto: 26px;
-  --iv-tramos-ancho: 178px;
-  --iv-borde: rgba(var(--texto-rgb), 0.16);
-  --iv-curva: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.portada .informe-vivo { width: 100%; min-width: 0; max-width: var(--iv-ancho); margin: 0; text-align: left; }
-
-/* Marco de navegador alrededor del informe */
 .marco {
+  position: relative;
   background: var(--blanco);
   border: 1px solid var(--borde); border-radius: var(--radio);
   box-shadow: var(--sombra-marco);
@@ -520,136 +503,21 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
   background: rgba(var(--texto-rgb), 0.05);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.marco .iv-hoja { border-radius: 4px; overflow: hidden; }
-/* El informe usa .reveal para que discurre.js avise de cuándo entra en pantalla,
-   pero no hace el fundido de bloque: se monta por partes. */
-.js .portada .informe-vivo.reveal { opacity: 1; transform: none; transition: none; }
-
-/* Hoja */
-.portada .iv-hoja { position: relative; isolation: isolate; font-family: var(--sans); color: var(--texto); }
-.portada .iv-hoja::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--blanco); }
-.portada .iv-hoja > * { position: relative; }
-/* Borde: cuatro líneas que crecen desde la esquina superior izquierda */
-.portada .iv-hoja > .iv-borde { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.portada .iv-borde span { position: absolute; background: var(--verde); }
-.portada .iv-borde span:nth-child(odd) { left: 0; right: 0; height: 1px; transform-origin: left center; }
-.portada .iv-borde span:nth-child(even) { top: 0; bottom: 0; width: 1px; transform-origin: center top; }
-.portada .iv-borde span:nth-child(1) { top: 0; }
-.portada .iv-borde span:nth-child(2) { left: 0; }
-.portada .iv-borde span:nth-child(3) { bottom: 0; }
-.portada .iv-borde span:nth-child(4) { right: 0; }
-
-.portada .iv-cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--e-2); padding: var(--e-3) var(--e-3) var(--e-25); }
-.portada .iv-tipo { font-size: var(--t-menu); color: var(--texto-suave); }
-.portada .iv-mes { margin-top: var(--e-1); font-family: var(--display); font-weight: 300; font-size: var(--iv-mes); line-height: 1.05; letter-spacing: -0.02em; color: var(--verde-oscuro); }
-.portada .iv-mes span { color: var(--sol); }
-
-/* Marca: el hueco del logo deja paso a la de la agencia. Sin encoger, para que en móvil
-   «Tu agencia» no se parta en dos líneas: lo que se ajusta es la columna del mes. */
-.portada .iv-marca { position: relative; flex-shrink: 0; min-width: 128px; text-align: right; }
-.portada .iv-hueco {
-  position: absolute; top: 0; right: 0; width: 128px; height: var(--tactil);
-  display: flex; align-items: center; justify-content: center;
-  border: 1px dashed var(--texto-suave); font-size: var(--t-etiqueta); color: var(--texto-suave);
-  opacity: 0;
+.marco-demo {
+  display: block; width: 100%; height: var(--p-alto-demo);
+  border: 1px solid var(--borde); border-radius: 4px; background: var(--crema);
 }
-.portada .iv-agencia { font-size: var(--t-cuerpo); font-weight: 700; letter-spacing: -0.01em; line-height: var(--tactil); color: var(--texto); }
+.marco-abrir { display: none; }
 
-/* Fila «Atraer» */
-.portada .iv-fila { display: grid; grid-template-columns: var(--iv-col-nombre) minmax(0, 1fr); border-top: 1px solid var(--iv-borde); }
-.portada .iv-fila-nombre { padding: var(--e-15); background: var(--verde-oscuro); font-family: var(--display); font-size: var(--t-nota); color: var(--crema); }
-.portada .iv-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.portada .iv-cifra { display: flex; flex-direction: column; min-width: 0; padding: var(--e-15); border-left: 1px solid var(--iv-borde); }
-.portada .iv-cifra dt { font-size: var(--t-menu); font-weight: 700; line-height: 1.25; }
-.portada .iv-cifra dd { margin: 0; }
-.portada .iv-valor { order: -1; margin-bottom: var(--e-1); font-family: var(--display); font-weight: 300; font-size: var(--iv-valor); line-height: 1; color: var(--verde-oscuro); }
-.portada .iv-delta { margin-top: var(--e-0); font-size: var(--t-etiqueta); line-height: 1.35; color: var(--texto-suave); }
-.portada .iv-linea { margin-top: var(--e-1); }
-.portada .iv-linea svg { width: 100%; height: auto; max-height: var(--iv-linea-alto); }
-.portada .iv-linea polyline { fill: none; stroke: var(--texto-suave); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
-.portada .iv-linea circle { fill: var(--verde); }
+.demo-boton { display: flex; width: max-content; margin: var(--e-3) auto 0; }
+.demo figcaption { max-width: 560px; margin: var(--e-15) auto 0; text-align: center; font-size: var(--p-pie-foto); color: var(--texto-suave); }
 
-/* Franja «Visibilidad en IA» */
-.portada .iv-ia {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--e-1) var(--e-3);
-  padding: var(--e-2) var(--e-3) var(--e-25);
-  background: var(--verde-tenue); border-top: 1px solid var(--iv-borde);
-}
-.portada .iv-ia-titulo { grid-column: 1 / -1; }
-.portada .iv-ia-titulo { font-size: var(--t-etiqueta); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--verde-oscuro); }
-.portada .iv-ia-cifra { display: flex; align-items: baseline; gap: var(--e-1); font-size: var(--t-menu); line-height: 1.3; color: var(--texto); }
-.portada .iv-ia-cifra .iv-valor { margin: 0; }
-.portada .iv-ia-tramos { display: flex; flex-direction: column; align-items: flex-end; gap: var(--e-0); }
-.portada .iv-tramos { width: var(--iv-tramos-ancho); height: auto; }
-.portada .iv-tramo { fill: none; stroke: var(--verde); stroke-width: 1.5; }
-.portada .iv-tramo-clave { fill: var(--verde-oscuro); stroke: var(--verde-oscuro); }
-.portada .iv-ia-nota { font-size: var(--t-etiqueta); color: var(--texto-suave); }
-
-/* Botón de la auditoría de ejemplo, debajo de la hoja (donde estaba el selector de marca) */
-.portada .iv-boton { display: flex; width: max-content; margin: var(--e-3) auto 0; }
-
-.portada .informe-vivo figcaption { max-width: 560px; margin: var(--e-15) auto 0; text-align: center; font-family: var(--sans); font-size: var(--p-pie-foto); color: var(--texto-suave); }
-
-/* ── El movimiento ──
-   Solo si el sistema no pide menos movimiento. Antes de entrar en pantalla, las
-   partes esperan ocultas; al recibir .visible (discurre.js) se montan una vez. */
-@media (prefers-reduced-motion: no-preference) {
-  .iv-prep .portada .informe-vivo:not(.visible) :is(.iv-a, .iv-b, .iv-tramo, .iv-agencia, .iv-linea circle),
-  .iv-prep .portada .informe-vivo:not(.visible) .iv-hoja::before { opacity: 0; }
-  .iv-prep .portada .informe-vivo:not(.visible) .iv-linea polyline { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .iv-prep .portada .informe-vivo:not(.visible) .iv-borde span:nth-child(odd) { transform: scaleX(0); }
-  .iv-prep .portada .informe-vivo:not(.visible) .iv-borde span:nth-child(even) { transform: scaleY(0); }
-
-  .iv-prep .portada .informe-vivo.visible .iv-borde span:nth-child(1) { animation: iv-crece-x 600ms var(--iv-curva) both; }
-  .iv-prep .portada .informe-vivo.visible .iv-borde span:nth-child(2) { animation: iv-crece-y 600ms var(--iv-curva) both; }
-  .iv-prep .portada .informe-vivo.visible .iv-borde span:nth-child(3) { animation: iv-crece-x 600ms var(--iv-curva) 250ms both; }
-  .iv-prep .portada .informe-vivo.visible .iv-borde span:nth-child(4) { animation: iv-crece-y 600ms var(--iv-curva) 250ms both; }
-  .iv-prep .portada .informe-vivo.visible .iv-hoja::before { animation: iv-aparece 600ms var(--iv-curva) 200ms both; }
-  .iv-prep .portada .informe-vivo.visible .iv-a { animation: iv-entra 600ms var(--iv-curva) var(--d, 0ms) both; }
-  .iv-prep .portada .informe-vivo.visible .iv-b { animation: iv-aparece 600ms var(--iv-curva) var(--d, 0ms) both; }
-  /* Sin relleno final: al acabar, la línea vuelve a su estilo normal, sin trazo discontinuo */
-  .iv-prep .portada .informe-vivo.visible .iv-linea polyline { animation: iv-traza 900ms var(--iv-curva) 1300ms backwards; }
-  .iv-prep .portada .informe-vivo.visible .iv-linea circle { animation: iv-aparece 400ms var(--iv-curva) 2100ms both; }
-  .iv-prep .portada .informe-vivo.visible .iv-tramo { animation: iv-aparece 400ms var(--iv-curva) calc(2250ms + var(--i) * 50ms) both; }
-  .iv-prep .portada .informe-vivo.visible .iv-hueco { animation: iv-sale 600ms var(--iv-curva) 2900ms both; }
-  .iv-prep .portada .informe-vivo.visible .iv-agencia { animation: iv-aparece 700ms var(--iv-curva) 3000ms both; }
-
-  .portada .iv-cabecera { --d: 400ms; }
-  .portada .iv-fila { --d: 700ms; }
-  .portada .iv-cifra { --d: calc(900ms + var(--i) * 150ms); }
-  .portada .iv-ia { --d: 1900ms; }
-  .portada .iv-ia-titulo { --d: 2000ms; }
-  .portada .iv-ia-cifra { --d: 2100ms; }
-  .portada .iv-ia-nota { --d: 2700ms; }
-}
-@keyframes iv-traza { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
-@keyframes iv-crece-x { from { transform: scaleX(0); } to { transform: none; } }
-@keyframes iv-crece-y { from { transform: scaleY(0); } to { transform: none; } }
-@keyframes iv-aparece { from { opacity: 0; } to { opacity: 1; } }
-@keyframes iv-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes iv-sale { from { opacity: 1; } to { opacity: 0; } }
-
-/* ── Móvil: la pieza se simplifica, no se encoge ── */
 @media (max-width: 600px) {
-  .portada { --iv-valor: var(--iv-valor-movil); }
   .inicio { background: linear-gradient(to bottom, var(--verde-tenue) 0%, var(--verde-tenue) 55%, var(--blanco) 55%); }
   .marco { padding: 0 var(--e-1) var(--e-1); }
   .marco-url { transform: none; }
+  .marco-demo { height: var(--p-alto-demo-movil); pointer-events: none; }
+  .marco-abrir { display: block; position: absolute; inset: 0; z-index: 1; }
   .camino-agencias, .camino-logistica { padding: var(--e-3); }
   .sobre-mi-dentro { padding: var(--e-4) var(--e-25); }
-  .portada .iv-cabecera { padding: var(--e-2) var(--e-2) var(--e-15); }
-  .portada .iv-tipo, .portada .iv-cifra dt, .portada .iv-delta, .portada .iv-ia-titulo,
-  .portada .iv-ia-cifra, .portada .iv-ia-nota { font-size: var(--iv-texto-movil); }
-  .portada .iv-marca { min-width: 0; }
-  .portada .iv-hueco { width: 100%; min-width: 96px; }
-  .portada .iv-fila { grid-template-columns: minmax(0, 1fr); }
-  .portada .iv-fila-nombre { padding: var(--e-1) var(--e-2); }
-  .portada .iv-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .portada .iv-cifra { padding: var(--e-15) var(--e-2); border-left: 0; border-top: 1px solid var(--iv-borde); }
-  .portada .iv-cifra:first-child { grid-column: 1 / -1; }
-  .portada .iv-cifra:nth-child(3) { border-left: 1px solid var(--iv-borde); }
-  /* Ocultas sin display: none, para que al girar el móvil no se repita su animación */
-  .portada .iv-linea { height: 0; margin: 0; overflow: hidden; visibility: hidden; }
-  .portada .iv-ia { grid-template-columns: minmax(0, 1fr); padding: var(--e-2); }
-  .portada .iv-ia-tramos { align-items: flex-start; }
 }

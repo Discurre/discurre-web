@@ -20,6 +20,18 @@
 <link rel="preload" href="/assets/fonts/unbounded_latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/discurre.css?v=20261204b">
 <link rel="stylesheet" href="/assets/muestra.css?v=20261204b">
+<script>
+  /* ?incrustada=1: la muestra dentro del marco de la portada. Sin barra, pie,
+     cierre ni aviso de cookies, y sin Analytics: el aviso y la medición son los
+     de la portada. Los enlaces abren en la ventana principal. */
+  (function () {
+    if (new URLSearchParams(location.search).get('incrustada') !== '1') return;
+    document.documentElement.classList.add('incrustada');
+    var base = document.createElement('base');
+    base.target = '_top';
+    document.head.appendChild(base);
+  })();
+</script>
 </head>
 <body class="muestra">
 
@@ -159,6 +171,13 @@
 
 <script src="/assets/muestra_datos.js"></script>
 <script src="/assets/muestra.js"></script>
-<script src="/assets/cookies.js?v=20261204"></script>
+<script>
+  /* El aviso de cookies (y con él Analytics) solo fuera del marco de la portada */
+  if (!document.documentElement.classList.contains('incrustada')) {
+    var s = document.createElement('script');
+    s.src = '/assets/cookies.js?v=20261204';
+    document.body.appendChild(s);
+  }
+</script>
 </body>
 </html>

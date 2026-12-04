@@ -95,97 +95,15 @@
     <a class="boton" href="#contacto">Hablemos</a>
   </div>
 
-  <script>
-    /* Prepara la animación del informe antes de pintarlo, para que no parpadee.
-       Sin JavaScript no se oculta nada. Si discurre.js no llega a cargar,
-       se quita al terminar la carga y el informe se ve entero. */
-    (function (r) {
-      r.classList.add('iv-prep');
-      addEventListener('load', function () { if (!r.classList.contains('js')) r.classList.remove('iv-prep'); });
-    })(document.documentElement);
-  </script>
-
-  <figure class="informe-vivo reveal" aria-labelledby="iv-pie">
-<div class="marco">
-    <div class="marco-barra" aria-hidden="true"><span class="marco-puntos"><span></span><span></span><span></span></span><span class="marco-url">discurre.com</span></div>
-<!-- PORTADA:INICIO (generado por generar_muestra.py) -->
-    <div class="iv-hoja">
-      <span class="iv-borde" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-
-      <div class="iv-cabecera iv-a">
-        <div>
-          <p class="iv-tipo">Informe mensual · Autoescuela Velaria</p>
-          <p class="iv-mes">Noviembre <span>2026</span></p>
-        </div>
-        <div class="iv-marca">
-          <span class="iv-hueco" aria-hidden="true">Logo</span>
-          <p class="iv-agencia">Tu agencia</p>
-        </div>
-      </div>
-
-      <div class="iv-fila iv-b">
-        <p class="iv-fila-nombre">Atraer</p>
-        <dl class="iv-cifras">
-          <div class="iv-cifra iv-a" style="--i: 0">
-            <dt>Visitas a la web</dt>
-            <dd class="iv-valor">2.670</dd>
-            <dd class="iv-delta"><span aria-hidden="true">=</span> sin cambio apreciable</dd>
-            <dd class="iv-linea">
-              <svg viewBox="0 0 120 30" role="img" aria-labelledby="iv-linea-t iv-linea-d">
-                <title id="iv-linea-t">Visitas por semana, de septiembre a noviembre</title>
-                <desc id="iv-linea-d">De 678 la primera semana de septiembre a 606 la última de noviembre; la semana con más visitas, la del 8 sep: 699.</desc>
-                <polyline points="2.0,6.4 11.7,4.0 21.3,9.9 31.0,14.6 40.7,17.0 50.3,14.7 60.0,14.9 69.7,14.4 79.3,13.5 89.0,13.3 98.7,6.9 108.3,14.6 118.0,14.6" pathLength="1"></polyline>
-                <circle cx="118.0" cy="14.6" r="2.6"></circle>
-              </svg>
-            </dd>
-          </div>
-          <div class="iv-cifra iv-a" style="--i: 1">
-            <dt>Clics desde Google</dt>
-            <dd class="iv-valor">990</dd>
-            <dd class="iv-delta"><span aria-hidden="true">=</span> sin cambio apreciable</dd>
-          </div>
-          <div class="iv-cifra iv-a" style="--i: 2">
-            <dt>Visitas desde las fichas</dt>
-            <dd class="iv-valor">530</dd>
-            <dd class="iv-delta"><span aria-hidden="true">▲</span> sube, +18&nbsp;%</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="iv-ia iv-b">
-        <p class="iv-ia-titulo iv-a">Visitas desde IA</p>
-        <p class="iv-ia-cifra iv-a"><span class="iv-valor">18</span> visitas</p>
-        <div class="iv-ia-tramos">
-          <svg class="iv-tramos" viewBox="0 0 178 26" aria-hidden="true">
-            <rect class="iv-tramo" x="0.75" y="0.75" width="16.5" height="10.5" style="--i: 0"></rect>
-            <rect class="iv-tramo" x="20.75" y="0.75" width="16.5" height="10.5" style="--i: 1"></rect>
-            <rect class="iv-tramo" x="40.75" y="0.75" width="16.5" height="10.5" style="--i: 2"></rect>
-            <rect class="iv-tramo" x="60.75" y="0.75" width="16.5" height="10.5" style="--i: 3"></rect>
-            <rect class="iv-tramo" x="80.75" y="0.75" width="16.5" height="10.5" style="--i: 4"></rect>
-            <rect class="iv-tramo" x="100.75" y="0.75" width="16.5" height="10.5" style="--i: 5"></rect>
-            <rect class="iv-tramo" x="120.75" y="0.75" width="16.5" height="10.5" style="--i: 6"></rect>
-            <rect class="iv-tramo" x="140.75" y="0.75" width="16.5" height="10.5" style="--i: 7"></rect>
-            <rect class="iv-tramo" x="160.75" y="0.75" width="16.5" height="10.5" style="--i: 8"></rect>
-            <rect class="iv-tramo" x="0.75" y="14.75" width="16.5" height="10.5" style="--i: 9"></rect>
-            <rect class="iv-tramo" x="20.75" y="14.75" width="16.5" height="10.5" style="--i: 10"></rect>
-            <rect class="iv-tramo" x="40.75" y="14.75" width="16.5" height="10.5" style="--i: 11"></rect>
-            <rect class="iv-tramo" x="60.75" y="14.75" width="16.5" height="10.5" style="--i: 12"></rect>
-            <rect class="iv-tramo" x="80.75" y="14.75" width="16.5" height="10.5" style="--i: 13"></rect>
-            <rect class="iv-tramo" x="100.75" y="14.75" width="16.5" height="10.5" style="--i: 14"></rect>
-            <rect class="iv-tramo" x="120.75" y="14.75" width="16.5" height="10.5" style="--i: 15"></rect>
-            <rect class="iv-tramo" x="140.75" y="14.75" width="16.5" height="10.5" style="--i: 16"></rect>
-            <rect class="iv-tramo" x="160.75" y="14.75" width="16.5" height="10.5" style="--i: 17"></rect>
-          </svg>
-          <p class="iv-ia-nota iv-a"><span aria-hidden="true">=</span> sin cambio apreciable</p>
-        </div>
-      </div>
+  <figure class="demo reveal" aria-labelledby="demo-pie">
+    <div class="marco">
+      <div class="marco-barra" aria-hidden="true"><span class="marco-puntos"><span></span><span></span><span></span></span><span class="marco-url">discurre.com/muestra-auditoria</span></div>
+      <iframe class="marco-demo" src="/muestra-auditoria/?incrustada=1" title="Auditoría de ejemplo interactiva, con una empresa y datos inventados" loading="lazy"></iframe>
+      <!-- En móvil la auditoría se ve quieta y un toque la abre entera (sin atrapar el desplazamiento) -->
+      <a class="marco-abrir" href="/muestra-auditoria/" tabindex="-1" aria-hidden="true"></a>
     </div>
-<!-- PORTADA:FIN -->
-    </div>
-
-    <a class="boton iv-boton" href="/muestra-auditoria/?periodo=tres_meses">Ver una auditoría de ejemplo</a>
-
-    <figcaption id="iv-pie">Informe mensual de muestra, con la empresa y los datos inventados de la auditoría de ejemplo; no es un resultado prometido. Cambios frente al mes anterior.</figcaption>
+    <a class="boton demo-boton" href="/muestra-auditoria/">Abrir a pantalla completa</a>
+    <figcaption id="demo-pie">Auditoría de ejemplo, con una empresa y datos inventados; no es un resultado prometido.</figcaption>
   </figure>
 </section>
 

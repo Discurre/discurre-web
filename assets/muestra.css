@@ -221,6 +221,10 @@
   .m-grafico-barra { padding: var(--e-15) var(--e-2) 0; }
   .m-grafico-caja { padding: var(--e-1) var(--e-0) 0; }
 }
+/* Dentro del marco de la portada (?incrustada=1): solo la auditoría */
+.incrustada .skip-link, .incrustada .m-barra, .incrustada .m-cierre, .incrustada footer { display: none; }
+.incrustada .m-cabecera { padding-top: var(--e-25); }
+
 /* Móvil estrecho: la tabla de sedes (cinco columnas) cabe a 320 px */
 @media (max-width: 400px) {
   .m-tabla th, .m-tabla td { padding: 0 var(--e-0); }
