@@ -1,0 +1,129 @@
+/* Portada, variante B (4 dic 2026, borrador de Minion).
+   Estructura inspirada en una web de producto (todo centrado, la pieza a todo
+   el ancho dentro de un marco de navegador, tarjetas en rejilla) con la paleta
+   de Discurre. Solo se aplica con <body class="estilo-b">: el resto de páginas
+   no cambia. Se carga después de discurre.css. */
+
+.estilo-b {
+  --b-fondo: var(--blanco);
+  --b-borde: rgba(var(--texto-rgb), 0.12);
+  --b-radio: var(--radio);
+  --b-ancho-texto: 720px;
+  --b-ancho-marco: 960px;
+  --b-sombra: 0 1px 2px rgba(30, 54, 48, 0.06), 0 12px 32px rgba(30, 54, 48, 0.08);
+  background: var(--b-fondo);
+  font-family: var(--sans);
+}
+
+/* ── Menú: barra a todo el ancho, logo a la izquierda y botón a la derecha ── */
+.estilo-b nav { padding: 0; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--b-borde); }
+.estilo-b .nav-pill {
+  max-width: var(--p-ancho); padding: var(--e-15) var(--p-lateral);
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+}
+.estilo-b .nav-links { font-size: var(--t-pie); margin-left: auto; margin-right: var(--e-2); }
+.estilo-b .nav-boton { min-height: 40px; padding: 0 var(--e-25); font-size: var(--t-menu); }
+
+/* ── Inicio: centrado, el informe debajo dentro de un marco ── */
+.estilo-b .inicio {
+  flex-direction: column; align-items: center; text-align: center;
+  max-width: none; gap: var(--e-6);
+  padding-top: clamp(56px, 9vw, 120px); padding-bottom: var(--e-6);
+  background: linear-gradient(to bottom, var(--verde-tenue) 0%, var(--verde-tenue) 62%, var(--b-fondo) 62%);
+}
+.estilo-b .inicio-texto { flex: none; max-width: 880px; display: flex; flex-direction: column; align-items: center; }
+.estilo-b .inicio h1 { font-size: clamp(40px, 6vw, 76px); }
+.estilo-b .inicio-entradilla { margin: var(--e-35) auto var(--e-4); max-width: 600px; }
+
+.estilo-b .portada .informe-vivo { flex: none; width: 100%; max-width: var(--b-ancho-marco); text-align: left; }
+.estilo-b .portada { --iv-valor: 34px; --iv-mes: clamp(26px, 2.8vw, 36px); --iv-col-nombre: 110px; }
+
+.estilo-b .marco {
+  background: var(--blanco);
+  border: 1px solid var(--b-borde); border-radius: var(--b-radio);
+  box-shadow: var(--b-sombra);
+  padding: 0 var(--e-15) var(--e-15);
+}
+.estilo-b .marco-barra {
+  display: flex; align-items: center; gap: var(--e-2);
+  padding: var(--e-15) var(--e-1);
+  font-size: var(--t-etiqueta); color: var(--texto-suave);
+}
+.estilo-b .marco-puntos { display: flex; gap: 6px; }
+.estilo-b .marco-puntos span { width: 10px; height: 10px; border-radius: 50%; background: rgba(var(--texto-rgb), 0.14); }
+.estilo-b .marco-url {
+  flex: 0 1 auto; margin: 0 auto; transform: translateX(-28px);
+  padding: 2px var(--e-2); border-radius: var(--radio-pildora);
+  background: rgba(var(--texto-rgb), 0.05);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.estilo-b .marco .iv-hoja { border-radius: 4px; overflow: hidden; }
+
+.estilo-b .portada .iv-boton { display: flex; width: max-content; margin: var(--e-3) auto 0; }
+.estilo-b .portada .informe-vivo figcaption { max-width: 560px; margin: var(--e-15) auto 0; text-align: center; }
+
+/* ── Dos formas de trabajar: título centrado y dos tarjetas ── */
+.estilo-b .caminos {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  grid-template-areas: none; grid-template-rows: none;
+  gap: var(--e-3);
+  max-width: 1040px; margin: 0 auto;
+  padding: var(--p-seccion-color) var(--p-lateral);
+}
+.estilo-b .caminos-titulo {
+  grid-column: 1 / -1; text-align: center; margin-bottom: var(--e-4);
+  font-size: var(--p-h2-cierre); line-height: 1.08; letter-spacing: -0.03em;
+}
+.estilo-b .camino-agencias, .estilo-b .camino-logistica {
+  grid-area: auto; max-width: none;
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: var(--e-4); border: 1px solid var(--b-borde); border-radius: var(--b-radio);
+  background: var(--blanco);
+}
+.estilo-b .camino-icono {
+  display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: var(--e-3);
+  border-radius: var(--radio); background: var(--verde-tenue); color: var(--verde-oscuro);
+}
+.estilo-b .camino-icono svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.estilo-b .caminos h3,
+.estilo-b .portada .camino-logistica h3 {
+  margin-bottom: var(--e-15);
+  font-family: var(--display); font-weight: var(--p-peso-display); font-size: var(--t-h3);
+  letter-spacing: -0.02em; text-transform: none; color: var(--texto);
+}
+.estilo-b .portada .camino-logistica { max-width: none; }
+.estilo-b .caminos p { font-size: var(--t-cuerpo); flex: 1; }
+.estilo-b .caminos .enlace { margin-top: var(--e-15); }
+
+/* ── Precio: frase grande centrada ── */
+.estilo-b .precio { background: var(--b-fondo); border-top: 1px solid var(--b-borde); }
+.estilo-b .precio-dentro { flex-direction: column; align-items: center; text-align: center; gap: var(--e-3); }
+.estilo-b .precio h2 { flex: none; }
+.estilo-b .precio h2 span { display: block; }
+.estilo-b .precio h2 span + span { color: var(--verde); }
+.estilo-b .precio p { flex: none; max-width: 600px; }
+
+/* ── Quién soy: columna centrada ── */
+.estilo-b .sobre-mi { padding-top: 0; }
+.estilo-b .sobre-mi-dentro {
+  margin: 0 auto; max-width: var(--b-ancho-texto); text-align: center;
+  padding: var(--e-5) var(--e-4); border: 1px solid var(--b-borde); border-radius: var(--b-radio);
+  background: var(--verde-tenue);
+}
+.estilo-b .sobre-mi p { margin: 0 auto; font-size: var(--t-cuerpo); }
+.estilo-b .sobre-mi .sobre-mi-cita { margin-top: var(--e-3); font-family: var(--serif); font-size: var(--t-h3); }
+
+/* ── Cierre: centrado ── */
+.estilo-b .cierre-dentro { flex-direction: column; align-items: center; text-align: center; }
+.estilo-b .cierre h2 { flex: none; }
+
+@media (max-width: 640px) {
+  .estilo-b .nav-boton { display: none; }
+  .estilo-b .nav-links { margin-right: 0; }
+  .estilo-b .marco { padding: 0 var(--e-1) var(--e-1); }
+  .estilo-b .marco-url { transform: none; }
+  .estilo-b .portada { --iv-valor: var(--iv-valor-movil); --iv-col-nombre: 84px; }
+  .estilo-b .inicio { background: linear-gradient(to bottom, var(--verde-tenue) 0%, var(--verde-tenue) 55%, var(--b-fondo) 55%); }
+  .estilo-b .camino-agencias, .estilo-b .camino-logistica { padding: var(--e-3); }
+  .estilo-b .sobre-mi-dentro { padding: var(--e-4) var(--e-25); }
+}
