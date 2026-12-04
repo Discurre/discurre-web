@@ -209,7 +209,8 @@ nav {
   background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--borde);
 }
-/* Barra a todo el ancho: logo a la izquierda, enlaces y botón a la derecha
+/* Barra a todo el ancho: logo a la izquierda y enlaces a la derecha; sin botón,
+   la acción de cada página está en su cabecera y en su cierre (W2)
    (la clase conserva su nombre antiguo). */
 .nav-pill {
   max-width: var(--p-ancho); margin: 0 auto; padding: var(--e-15) var(--p-lateral);
@@ -219,7 +220,6 @@ nav {
 .nav-links a { text-decoration: none; color: var(--texto-suave); transition: color 0.15s ease; }
 .nav-links a:hover { color: var(--verde-oscuro); }
 .nav-links a[aria-current="page"] { color: var(--verde-oscuro); border-bottom: 1px solid var(--verde); }
-.nav-boton { min-height: var(--tactil); padding: 0 var(--e-25); font-size: var(--t-menu); }
 
 /* Zonas táctiles de 44 px en enlaces pequeños, sin mover nada */
 .nav-pill .logo, .nav-links a, footer a { position: relative; }
@@ -378,7 +378,6 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 }
 @media (max-width: 640px) {
   .nav-pill { gap: var(--e-2); }
-  .nav-boton { display: none; } /* en móvil caben los dos enlaces; el contacto está al final */
   .nav-pill .logo { font-size: var(--t-logo-movil); }
   .quien { grid-template-columns: 1fr; }
   .fila, .paso, .caso, .quien, .nota-lateral { padding: var(--e-3); }
