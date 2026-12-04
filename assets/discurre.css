@@ -61,6 +61,7 @@
   --t-nota: 15px;
   --t-pregunta: 19px;
   --t-numero: 56px;
+  --t-tarjeta: 20px;       /* título de tarjeta */
 
   /* Escala de espaciados */
   --e-0: 4px;
@@ -110,7 +111,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: var(--t-cuerpo);
   background: var(--blanco);
   color: var(--texto);
@@ -259,37 +260,57 @@ nav {
 .clara { background: var(--blanco); }
 .elevada { background: var(--verde-tenue); } /* la franja de color de la portada */
 
-/* ── Filas (sin tarjetas) ── */
-.filas { margin-top: var(--e-5); max-width: 900px; }
-.fila { padding: var(--e-25) 0; border-top: 1px solid rgba(var(--texto-rgb), 0.16); }
-.fila:last-child { border-bottom: 1px solid rgba(var(--texto-rgb), 0.16); }
+/* Cabecera de cada sección centrada; el contenido, en una columna centrada
+   con el texto a la izquierda (filas, preguntas y textos legales son largos). */
+.seccion .wrap > .titular { margin-left: auto; margin-right: auto; text-align: center; }
+.seccion .wrap > .etiqueta { justify-content: center; }
+.seccion .wrap > .destacado { margin-left: auto; margin-right: auto; text-align: center; }
 
-.presenta-muestra { margin-top: var(--e-5); max-width: 640px; }
+/* Tarjeta (una en toda la web): borde fino, radio y fondo blanco;
+   sobre fondo blanco, verde claro. */
+.fila, .paso, .caso, .quien, .nota-lateral {
+  background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: var(--e-4);
+}
+.clara .caso, .clara .quien, .clara .nota-lateral { background: var(--verde-tenue); }
+
+/* ── Filas: tarjetas en rejilla (dos columnas; tres si hay justo tres) ── */
+.filas {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3);
+  max-width: 1040px; margin: var(--e-5) auto 0;
+}
+.filas:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.presenta-muestra { margin: var(--e-5) auto 0; max-width: 640px; text-align: center; }
 .presenta-muestra + .enlace-muestra { margin-top: var(--e-2); }
-.enlace-muestra { margin-top: var(--e-4); }
+.enlace-muestra { margin-top: var(--e-4); text-align: center; }
 
-/* Servicios y modalidades: nombre a la izquierda, texto a la derecha */
-.servicio { display: grid; grid-template-columns: 240px 1fr; gap: var(--e-35); }
-.servicio h3 { font-family: var(--sans); font-size: var(--t-menu); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--verde-oscuro); padding-top: var(--e-0); }
+/* Servicios y modalidades: título y texto dentro de la tarjeta */
+.servicio h3 { margin-bottom: var(--e-15); font-family: var(--display); font-weight: var(--p-peso-display); font-size: var(--t-tarjeta); line-height: 1.2; letter-spacing: -0.02em; color: var(--texto); }
 .servicio p { color: var(--texto-suave); }
 
 /* Pasos */
-.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e-55); margin-top: var(--e-55); }
-.paso-numero { font-size: var(--t-numero); line-height: 1; color: var(--verde); opacity: 0.4; margin-bottom: var(--e-15); }
-.paso h3 { font-family: var(--sans); font-size: var(--t-etiqueta); font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px; margin-bottom: var(--e-15); color: var(--verde-oscuro); }
-.paso p { font-size: var(--t-paso); color: var(--texto-suave); max-width: 280px; }
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e-3); max-width: 1040px; margin: var(--e-5) auto 0; }
+.paso-numero {
+  display: grid; place-items: center; width: var(--tactil); height: var(--tactil); margin-bottom: var(--e-3);
+  border-radius: var(--radio); background: var(--verde-tenue);
+  font-family: var(--display); font-size: var(--t-cuerpo); color: var(--verde-oscuro);
+}
+.paso h3 { margin-bottom: var(--e-15); font-family: var(--display); font-weight: var(--p-peso-display); font-size: var(--t-tarjeta); line-height: 1.2; letter-spacing: -0.02em; color: var(--texto); }
+.paso p { font-size: var(--t-paso); color: var(--texto-suave); }
 
 /* Caso (agencias) */
-.caso { border-left: 3px solid var(--sol); padding: var(--e-1) 0 var(--e-1) var(--e-35); max-width: 700px; }
+.caso { max-width: 760px; margin: 0 auto; }
 .caso p { color: var(--texto); }
 
 /* Sin cambiar de sistema (logística) */
-.nota-lateral { border-left: 3px solid var(--verde); padding: var(--e-1) 0 var(--e-1) var(--e-35); }
+.nota-lateral { max-width: 760px; margin: 0 auto; text-align: center; }
+.nota-lateral .etiqueta { justify-content: center; }
 
 /* Preguntas */
-.faq { margin-top: var(--e-5); max-width: 760px; }
-.faq details { border-top: 1px solid var(--crema-oscuro); }
-.faq details:last-child { border-bottom: 1px solid var(--crema-oscuro); }
+.faq { max-width: 760px; margin: var(--e-5) auto 0; }
+.faq details { border-top: 1px solid var(--borde); }
+.faq details:last-child { border-bottom: 1px solid var(--borde); }
 .faq summary { font-size: var(--t-pregunta); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: var(--e-25); padding: var(--e-25) 0; min-height: var(--tactil); }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: '+'; font-family: var(--sans); color: var(--verde); flex-shrink: 0; }
@@ -297,15 +318,15 @@ nav {
 .faq details p { color: var(--texto-suave); margin: calc(-1 * var(--e-1)) 0 var(--e-25); max-width: 680px; }
 
 /* Quién soy */
-.quien { display: grid; grid-template-columns: auto 1fr; gap: var(--e-45); align-items: start; }
+.quien { display: grid; grid-template-columns: auto 1fr; gap: var(--e-45); align-items: start; max-width: 860px; margin: 0 auto; }
 .quien img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; object-position: center 78%; }
 .quien p { font-size: var(--t-cuerpo-g); line-height: 1.7; max-width: 640px; }
 .quien p + p { margin-top: var(--e-2); }
 .quien strong { font-weight: normal; color: var(--verde); }
 
 /* Texto legal */
-/* Texto legal: alineado con el título y en una columna de lectura */
-.legal > * { max-width: 720px; }
+/* Texto legal: una columna de lectura centrada */
+.wrap.legal { max-width: calc(720px + 2 * var(--p-lateral)); }
 .legal h2 { font-family: var(--display); font-weight: 350; font-size: var(--t-h3); margin: var(--e-5) 0 var(--e-2); }
 .legal p { color: var(--texto-suave); }
 .legal p + p { margin-top: var(--e-2); }
@@ -316,7 +337,7 @@ nav {
 .legal ul + p { margin-top: var(--e-25); }
 .legal .tabla { overflow-x: auto; margin-top: var(--e-25); }
 .legal table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: var(--t-nota); color: var(--texto-suave); }
-.legal th, .legal td { text-align: left; vertical-align: top; padding: var(--e-1); border-bottom: 1px solid var(--crema-oscuro); }
+.legal th, .legal td { text-align: left; vertical-align: top; padding: var(--e-1); border-bottom: 1px solid var(--borde); }
 .legal th { color: var(--texto); font-weight: 600; }
 .legal code { overflow-wrap: anywhere; }
 
@@ -361,17 +382,17 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 
 /* ── Adaptación ── */
 @media (max-width: 900px) {
-  .pasos { grid-template-columns: 1fr; gap: var(--e-45); }
+  .pasos, .filas, .filas:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
   .nav-links { gap: var(--e-2); }
-  .servicio { grid-template-columns: 1fr; gap: var(--e-15); }
 }
 @media (max-width: 640px) {
   .nav-pill { gap: var(--e-2); }
   .nav-boton { display: none; } /* en móvil caben los dos enlaces; el contacto está al final */
   .nav-pill .logo { font-size: var(--t-logo-movil); }
   .quien { grid-template-columns: 1fr; }
+  .fila, .paso, .caso, .quien, .nota-lateral { padding: var(--e-3); }
   .quien img { width: 110px; height: 110px; }
   footer { flex-direction: column; align-items: center; text-align: center; }
   .pie-marca { justify-content: center; }
@@ -379,7 +400,7 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
   /* Tabla de cookies apilada: una ficha por fila, con la etiqueta de cada dato */
   .legal thead { display: none; }
   .legal table, .legal tbody, .legal tr, .legal td { display: block; }
-  .legal tr { padding: var(--e-1) 0; border-bottom: 1px solid var(--crema-oscuro); }
+  .legal tr { padding: var(--e-1) 0; border-bottom: 1px solid var(--borde); }
   .legal td { border: 0; padding: 0; }
   .legal td + td { margin-top: var(--e-1); }
   .legal td::before { content: attr(data-etiqueta) ": "; font-weight: 600; color: var(--texto); }
