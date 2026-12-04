@@ -75,8 +75,8 @@
       '<p class="cookies-titulo">Cookies</p>' +
       '<p>En Discurre guardo tu elección en tu navegador y, solo si aceptas, uso cookies de Google Analytics para saber qué páginas se visitan. Si rechazas, la web funciona igual. Puedes cambiar de opinión en «Cambiar cookies», al pie de cada página. <a href="/privacidad/#cookies">Más información</a></p>' +
       '<div class="cookies-botones">' +
-      '<button type="button" class="btn" data-cookies="rechazada">Rechazar</button>' +
-      '<button type="button" class="btn" data-cookies="aceptada">Aceptar</button>' +
+      '<button type="button" class="boton boton-claro" data-cookies="rechazada">Rechazar</button>' +
+      '<button type="button" class="boton boton-claro" data-cookies="aceptada">Aceptar</button>' +
       '</div>';
     banner.addEventListener('click', function (ev) {
       var estado = ev.target.getAttribute && ev.target.getAttribute('data-cookies');
