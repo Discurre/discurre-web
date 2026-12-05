@@ -517,6 +517,20 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 @media (max-width: 600px), (hover: none) and (pointer: coarse) {
   .marco-demo { pointer-events: none; }
   .marco-abrir { display: block; position: absolute; inset: 0; z-index: 1; }
+  /* Pista visible: sin ella, la demo quieta parece una imagen (5 dic 2026).
+     Velo blanco abajo para que se lea sobre las cifras; la pista, clara, para no competir con el botón */
+  .marco-abrir::before {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--blanco) 75%);
+    border-radius: 0 0 var(--radio) var(--radio);
+  }
+  .marco-pista {
+    position: absolute; left: 50%; bottom: var(--e-3); transform: translateX(-50%);
+    padding: var(--e-1) var(--e-2); border-radius: var(--p-radio-boton);
+    background: var(--blanco); color: var(--verde-oscuro);
+    border: 1px solid var(--verde); box-shadow: var(--sombra);
+    font-family: var(--sans); font-size: var(--t-etiqueta); font-weight: 600; white-space: nowrap;
+  }
 }
 @media (max-width: 600px) {
   .marco-demo { height: var(--p-alto-demo-movil); }
