@@ -458,13 +458,16 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
 /* Quién soy: tarjeta centrada */
 .sobre-mi { max-width: var(--p-ancho); margin: 0 auto; padding: 0 var(--p-lateral) var(--p-seccion); }
 .sobre-mi-dentro {
-  margin: 0 auto; max-width: 720px; text-align: center;
-  padding: var(--e-5) var(--e-4); border: 1px solid var(--borde); border-radius: var(--radio);
+  margin: 0 auto; max-width: 880px; text-align: left;
+  display: grid; grid-template-columns: 220px 1fr; gap: var(--e-45); align-items: center;
+  padding: var(--e-45); border: 1px solid var(--borde); border-radius: var(--radio);
   background: var(--verde-tenue);
 }
-.sobre-mi-foto { display: block; width: 140px; height: 140px; margin: 0 auto var(--e-3); border-radius: 50%; object-fit: cover; }
-.sobre-mi p { margin: 0 auto; font-size: var(--t-cuerpo); line-height: 1.55; }
-.sobre-mi .sobre-mi-cita { margin-top: var(--e-3); font-family: var(--serif); font-size: var(--t-h3); line-height: 1.32; font-style: italic; color: var(--texto); }
+/* Quién soy: retrato vertical a la izquierda y texto a la derecha; en móvil, foto horizontal arriba */
+.sobre-mi-foto { display: block; width: 220px; height: 275px; border-radius: var(--radio); object-fit: cover; }
+.sobre-mi .etiqueta { margin-bottom: var(--e-2); }
+.sobre-mi p { margin: 0; font-size: var(--t-cuerpo); line-height: 1.55; }
+.sobre-mi .sobre-mi-cita { margin-top: var(--e-25); font-family: var(--serif); font-size: var(--t-h3); line-height: 1.32; font-style: italic; color: var(--texto); }
 
 .cierre { background: var(--verde-oscuro); }
 .cierre-dentro {
@@ -539,6 +542,6 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
   .marco { padding: 0 var(--e-1) var(--e-1); }
   .marco-url { transform: none; }
   .camino-agencias, .camino-logistica { padding: var(--e-3); }
-  .sobre-mi-dentro { padding: var(--e-4) var(--e-25); }
-  .sobre-mi-foto { width: 110px; height: 110px; }
+  .sobre-mi-dentro { grid-template-columns: 1fr; gap: var(--e-3); padding: var(--e-3); }
+  .sobre-mi-foto { width: 100%; height: auto; aspect-ratio: 4 / 3; object-position: center 30%; }
 }
