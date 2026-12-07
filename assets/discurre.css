@@ -462,6 +462,7 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
   padding: var(--e-5) var(--e-4); border: 1px solid var(--borde); border-radius: var(--radio);
   background: var(--verde-tenue);
 }
+.sobre-mi-foto { display: block; width: 140px; height: 140px; margin: 0 auto var(--e-3); border-radius: 50%; object-fit: cover; }
 .sobre-mi p { margin: 0 auto; font-size: var(--t-cuerpo); line-height: 1.55; }
 .sobre-mi .sobre-mi-cita { margin-top: var(--e-3); font-family: var(--serif); font-size: var(--t-h3); line-height: 1.32; font-style: italic; color: var(--texto); }
 
@@ -539,4 +540,5 @@ footer a:hover { border-color: rgba(var(--crema-rgb), 0.6); }
   .marco-url { transform: none; }
   .camino-agencias, .camino-logistica { padding: var(--e-3); }
   .sobre-mi-dentro { padding: var(--e-4) var(--e-25); }
+  .sobre-mi-foto { width: 110px; height: 110px; }
 }
